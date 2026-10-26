@@ -1,0 +1,30 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.app-footer {
+  min-height: 48px;
+  background-color: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  font-size: 0.82rem;
+  z-index: 10;
+}
+
+.footer-link {
+  transition: color 0.15s ease;
+}
+
+.footer-link:hover {
+  color: #4f46e5 !important;
+  text-decoration: underline !important;
+}
+
+.footer-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #10b981;
+  display: inline-block;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+}

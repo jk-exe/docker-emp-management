@@ -1,0 +1,208 @@
+<div
+  class="modal fade"
+  id="employeeModal"
+  tabindex="-1"
+  aria-labelledby="employeeModalTitle"
+  aria-hidden="true"
+  #employeeModal>
+  
+  <div class="modal-dialog modal-dialog-centered employee-modal-dialog">
+    <div class="modal-content employee-modal-card">
+
+      <!-- Modal Hero Header / Profile Banner -->
+      <div class="modal-hero-header">
+        
+        <!-- Top bar with tag & custom dismiss button -->
+        <div class="header-top-bar">
+          <div class="badge-tag">
+            <i class="bi bi-person-badge-fill"></i>
+            <span>Employee Profile</span>
+          </div>
+
+          <button
+            type="button"
+            class="btn-close-custom"
+            data-bs-dismiss="modal"
+            (click)="close()"
+            aria-label="Close">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+
+        <!-- Identity Banner (Avatar + Name + Pills) -->
+        <div class="profile-identity-wrapper">
+          <div class="avatar-container">
+            <div class="avatar-circle">
+              <i class="bi bi-person-fill"></i>
+            </div>
+            <span class="avatar-badge-active" title="Active Status">
+              <i class="bi bi-check-lg"></i>
+            </span>
+          </div>
+
+          <div class="identity-details">
+            <h4 class="employee-name" id="employeeModalTitle">
+              {{ empDetails?.empName || 'Employee Details' }}
+            </h4>
+            
+            <div class="employee-badges-row">
+              <span class="pill-badge" *ngIf="empDetails?.designation">
+                <i class="bi bi-briefcase"></i>
+                {{ empDetails.designation }}
+              </span>
+              <span class="pill-badge status-pill">
+                <span class="pulse-dot"></span>
+                Active
+              </span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Modal Body / Structured Detail Cards -->
+      <div class="modal-body-content">
+        
+        <div class="section-label">Contact & Information</div>
+
+        <div class="info-cards-grid">
+
+          <!-- Full Name Card -->
+          <div class="info-card">
+            <div class="icon-box icon-indigo">
+              <i class="bi bi-person-vcard"></i>
+            </div>
+            <div class="info-content">
+              <div class="card-label">Full Name</div>
+              <div class="card-value">
+                {{ empDetails?.empName || 'Not specified' }}
+              </div>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="icon-box icon-indigo">
+              <i class="bi bi-calendar3"></i>
+            </div>
+            <div class="info-content">
+              <div class="card-label">Date of Joining</div>
+              <div class="card-value">
+                {{ empDetails?.doj || 'Not specified' }}
+              </div>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="icon-box icon-purple">
+              <i class="bi bi-briefcase"></i>
+            </div>
+            <div class="info-content">
+              <div class="card-label">Designation</div>
+              <div class="card-value">
+                {{ empDetails?.designation || 'General' }}
+              </div>
+            </div>
+          </div>
+          <!-- Department Card -->
+          <div class="info-card">
+            <div class="icon-box icon-purple">
+              <i class="bi bi-diagram-3-fill"></i>
+            </div>
+            <div class="info-content">
+              <div class="card-label">Department</div>
+              <div class="card-value">
+                {{ empDetails?.department || 'General' }}
+              </div>
+            </div>
+          </div>
+
+          <!-- Email Address Card -->
+          <div class="info-card">
+            <div class="icon-box icon-blue">
+              <i class="bi bi-envelope-at-fill"></i>
+            </div>
+            <div class="info-content">
+              <div class="card-label">Email Address</div>
+              <div class="card-value">
+                <a *ngIf="empDetails?.emailId; else noEmail" [href]="'mailto:' + empDetails?.emailId" class="contact-link">
+                  {{ empDetails?.emailId }}
+                  <i class="bi bi-box-arrow-up-right"></i>
+                </a>
+                <ng-template #noEmail>
+                  <span class="empty-text">Not provided</span>
+                </ng-template>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile Phone Card -->
+          <div class="info-card">
+            <div class="icon-box icon-emerald">
+              <i class="bi bi-telephone-fill"></i>
+            </div>
+            <div class="info-content">
+              <div class="card-label">Mobile Number</div>
+              <div class="card-value">
+                <a *ngIf="empDetails?.mobileNo; else noMobile" [href]="'tel:' + empDetails?.mobileNo" class="contact-link">
+                  {{ empDetails?.mobileNo }}
+                  <i class="bi bi-telephone-outbound"></i>
+                </a>
+                <ng-template #noMobile>
+                  <span class="empty-text">Not provided</span>
+                </ng-template>
+              </div>
+            </div>
+          </div>
+
+          <!-- Address Card (Full Width) -->
+          <div class="info-card full-width">
+            <div class="icon-box icon-rose">
+              <i class="bi bi-geo-alt-fill"></i>
+            </div>
+            <div class="info-content">
+              <div class="card-label">Address / Location</div>
+              <div class="card-value address-text">
+                <span *ngIf="empDetails?.address; else noAddress">
+                  {{ empDetails.address }}
+                </span>
+                <ng-template #noAddress>
+                  <span class="empty-text">No address provided</span>
+                </ng-template>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Quick Actions Bar -->
+        <div class="quick-actions-bar" *ngIf="empDetails?.emailId || empDetails?.mobileNo">
+          <a *ngIf="empDetails?.emailId" [href]="'mailto:' + empDetails?.emailId" class="quick-action-btn btn-email">
+            <i class="bi bi-envelope"></i>
+            Send Email
+          </a>
+          <a *ngIf="empDetails?.mobileNo" [href]="'tel:' + empDetails?.mobileNo" class="quick-action-btn btn-call">
+            <i class="bi bi-telephone"></i>
+            Call Employee
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="modal-footer-custom">
+        <div class="footer-info">
+          <i class="bi bi-shield-check text-success"></i>
+          <span>Verified Employee Record</span>
+        </div>
+
+        <button
+          type="button"
+          class="btn-close-modal"
+          data-bs-dismiss="modal"
+          (click)="close()">
+          <i class="bi bi-x"></i>
+          Close
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,637 @@
+/* ========================================================
+   Employee Form Modal - Redesign matching reference mockup
+   ======================================================== */
+
+/* Modal Dialog & Card */
+.modal-custom-width {
+  max-width: 820px;
+  width: 95%;
+  margin: 1.75rem auto;
+}
+
+.modal-card {
+  background: #ffffff;
+  border-radius: 16px !important;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 20px 45px -10px rgba(15, 23, 42, 0.16), 0 0 1px 1px rgba(15, 23, 42, 0.05);
+  overflow: visible !important;
+}
+
+/* Header Styling */
+.modal-header-custom {
+  background: #ffffff;
+  padding: 24px 32px 18px 32px;
+  border-bottom: 1px solid #f1f5f9;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+}
+
+.header-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #1677ff 0%, #0958d9 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 24px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(22, 119, 255, 0.25);
+}
+
+.modal-title-custom {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 2px;
+  letter-spacing: -0.01em;
+}
+
+.modal-subtitle-custom {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: #64748b;
+  margin: 0;
+}
+
+.btn-close-minimal {
+  background: transparent;
+  border: none;
+  color: #64748b;
+  font-size: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  padding: 0;
+}
+
+.btn-close-minimal:hover {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+/* Stepper Tabs Bar */
+.stepper-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  height: 56px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  position: relative;
+  user-select: none;
+}
+
+.step-tab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+  position: relative;
+  cursor: pointer;
+  padding: 0 8px;
+  margin: 0;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.step-circle {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  background-color: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #64748b;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.step-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #64748b;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+.step-indicator {
+  display: none;
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background-color: #1677ff;
+  border-radius: 2px 2px 0 0;
+}
+
+.step-divider {
+  width: 1px;
+  height: 18px;
+  background-color: #e2e8f0;
+  margin: 0 4px;
+  flex-shrink: 0;
+}
+
+.step-err-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: #ef4444;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  margin-left: 2px;
+}
+
+.step-tab:hover .step-label {
+  color: #1e293b;
+}
+
+/* Modal Body */
+.modal-body-custom {
+  padding: 28px 32px 20px 32px;
+  background-color: #ffffff;
+}
+
+/* Step Panels */
+.step-panel {
+  display: none;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Field Controls & Unified Box */
+.field-group {
+  margin-bottom: 0;
+}
+
+.field-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.field-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 46px;
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field-box-textarea {
+  height: auto;
+  align-items: flex-start;
+}
+
+.field-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  color: #64748b;
+  font-size: 16px;
+  flex-shrink: 0;
+  pointer-events: none;
+  transition: color 0.15s ease;
+}
+
+.field-icon-textarea {
+  padding-top: 14px;
+}
+
+.field-control {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  font-size: 14px;
+  color: #0f172a;
+  padding: 0 14px 0 0;
+}
+
+.field-control::placeholder {
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+.field-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+.field-chevron {
+  position: absolute;
+  right: 14px;
+  color: #64748b;
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.field-textarea {
+  min-height: 96px;
+  padding: 12px 14px 12px 0;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* Hover and Focus States */
+.field-box:hover {
+  border-color: #94a3b8;
+}
+
+.field-box:focus-within {
+  border-color: #1677ff;
+  box-shadow: 0 0 0 3px rgba(22, 119, 255, 0.12);
+}
+
+.field-box:focus-within .field-icon {
+  color: #1677ff;
+}
+
+/* Validation Invalid State */
+.field-box.is-invalid {
+  border-color: #ef4444 !important;
+}
+
+.field-box.is-invalid:focus-within {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12) !important;
+}
+
+.field-box.is-invalid .field-icon {
+  color: #ef4444 !important;
+}
+
+.field-error-msg {
+  font-size: 12px;
+  color: #ef4444;
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ng-select Custom Styling */
+.field-ng-container {
+  position: relative;
+  width: 100%;
+}
+
+.field-icon-ng {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  z-index: 2;
+  color: #64748b;
+  font-size: 16px;
+  pointer-events: none;
+}
+
+::ng-deep .custom-ng-select.ng-select {
+  width: 100%;
+}
+
+::ng-deep .custom-ng-select .ng-select-container {
+  border: 1px solid #d1d5db !important;
+  border-radius: 8px !important;
+  min-height: 46px !important;
+  background-color: #ffffff !important;
+  padding-left: 36px !important;
+  box-shadow: none !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+::ng-deep .custom-ng-select.ng-select-opened > .ng-select-container,
+::ng-deep .custom-ng-select.ng-select-focused > .ng-select-container {
+  border-color: #1677ff !important;
+  box-shadow: 0 0 0 3px rgba(22, 119, 255, 0.12) !important;
+}
+
+::ng-deep .custom-ng-select.is-invalid .ng-select-container {
+  border-color: #ef4444 !important;
+}
+
+::ng-deep .custom-ng-select .ng-value-container {
+  padding-left: 4px !important;
+}
+
+::ng-deep .custom-ng-select .ng-placeholder {
+  color: #94a3b8 !important;
+  font-size: 14px !important;
+}
+
+::ng-deep .custom-ng-select .ng-value {
+  background-color: #eff6ff !important;
+  border: 1px solid #bfdbfe !important;
+  border-radius: 6px !important;
+  color: #1d4ed8 !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  padding: 2px 8px !important;
+  margin: 3px 4px 3px 0 !important;
+}
+
+::ng-deep .custom-ng-select .ng-dropdown-panel {
+  border-radius: 8px !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1) !important;
+  margin-top: 4px !important;
+  z-index: 1060 !important;
+}
+
+/* Modal Footer */
+.modal-footer-custom {
+  background: #ffffff;
+  border-top: 1px solid #f1f5f9;
+  padding: 20px 32px 24px 32px;
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
+}
+
+.required-note {
+  font-size: 13px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.footer-actions {
+  display: none;
+}
+
+/* Buttons */
+.btn-cancel {
+  background-color: #ffffff;
+  border: 1px solid #d0d5dd;
+  color: #344054;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 20px;
+  border-radius: 8px;
+  transition: all 0.15s ease;
+  line-height: 1.4;
+}
+
+.btn-cancel:hover {
+  background-color: #f8fafc;
+  border-color: #cbd5e1;
+  color: #1e293b;
+}
+
+.btn-prev-disabled {
+  background-color: #f1f5f9;
+  border: 1px solid transparent;
+  color: #94a3b8;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 20px;
+  border-radius: 8px;
+  cursor: not-allowed;
+  line-height: 1.4;
+}
+
+.btn-prev {
+  background-color: #ffffff;
+  border: 1px solid #d0d5dd;
+  color: #344054;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  line-height: 1.4;
+  user-select: none;
+}
+
+.btn-prev:hover {
+  background-color: #f8fafc;
+  border-color: #cbd5e1;
+  color: #1e293b;
+}
+
+.btn-next {
+  background-color: #1677ff;
+  border: 1px solid #1677ff;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 6px rgba(22, 119, 255, 0.25);
+  transition: all 0.15s ease;
+  line-height: 1.4;
+  user-select: none;
+}
+
+.btn-next:hover {
+  background-color: #0958d9;
+  border-color: #0958d9;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(22, 119, 255, 0.35);
+}
+
+.btn-save {
+  background-color: #1677ff;
+  border: 1px solid #1677ff;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 6px rgba(22, 119, 255, 0.25);
+  transition: all 0.15s ease;
+  line-height: 1.4;
+}
+
+.btn-save:hover {
+  background-color: #0958d9;
+  border-color: #0958d9;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(22, 119, 255, 0.35);
+}
+
+/* ========================================================
+   CSS State Management for Multi-Step Wizard
+   ======================================================== */
+
+/* Radio 1: Personal Details */
+#stepRadio1:checked ~ .stepper-bar .tab-1 .step-circle {
+  background-color: #1677ff;
+  border-color: #1677ff;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(22, 119, 255, 0.35);
+}
+
+#stepRadio1:checked ~ .stepper-bar .tab-1 .step-label {
+  color: #1677ff;
+  font-weight: 600;
+}
+
+#stepRadio1:checked ~ .stepper-bar .tab-1 .step-indicator {
+  display: block;
+}
+
+#stepRadio1:checked ~ form .panel-1 {
+  display: block;
+}
+
+#stepRadio1:checked ~ form .actions-step-1 {
+  display: inline-flex;
+}
+
+/* Radio 2: Work Details */
+#stepRadio2:checked ~ .stepper-bar .tab-2 .step-circle {
+  background-color: #1677ff;
+  border-color: #1677ff;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(22, 119, 255, 0.35);
+}
+
+#stepRadio2:checked ~ .stepper-bar .tab-2 .step-label {
+  color: #1677ff;
+  font-weight: 600;
+}
+
+#stepRadio2:checked ~ .stepper-bar .tab-2 .step-indicator {
+  display: block;
+}
+
+#stepRadio2:checked ~ form .panel-2 {
+  display: block;
+}
+
+#stepRadio2:checked ~ form .actions-step-2 {
+  display: inline-flex;
+}
+
+/* Radio 3: Skills & Expertise */
+#stepRadio3:checked ~ .stepper-bar .tab-3 .step-circle {
+  background-color: #1677ff;
+  border-color: #1677ff;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(22, 119, 255, 0.35);
+}
+
+#stepRadio3:checked ~ .stepper-bar .tab-3 .step-label {
+  color: #1677ff;
+  font-weight: 600;
+}
+
+#stepRadio3:checked ~ .stepper-bar .tab-3 .step-indicator {
+  display: block;
+}
+
+#stepRadio3:checked ~ form .panel-3 {
+  display: block;
+}
+
+#stepRadio3:checked ~ form .actions-step-3 {
+  display: inline-flex;
+}
+
+/* Radio 4: Additional Details */
+#stepRadio4:checked ~ .stepper-bar .tab-4 .step-circle {
+  background-color: #1677ff;
+  border-color: #1677ff;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(22, 119, 255, 0.35);
+}
+
+#stepRadio4:checked ~ .stepper-bar .tab-4 .step-label {
+  color: #1677ff;
+  font-weight: 600;
+}
+
+#stepRadio4:checked ~ .stepper-bar .tab-4 .step-indicator {
+  display: block;
+}
+
+#stepRadio4:checked ~ form .panel-4 {
+  display: block;
+}
+
+#stepRadio4:checked ~ form .actions-step-4 {
+  display: inline-flex;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .modal-header-custom,
+  .stepper-bar,
+  .modal-body-custom,
+  .modal-footer-custom {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .stepper-bar {
+    overflow-x: auto;
+    justify-content: flex-start;
+    gap: 12px;
+  }
+
+  .step-tab {
+    padding: 0 4px;
+  }
+
+  .modal-footer-custom {
+    flex-direction: column-reverse;
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .required-note {
+    text-align: center;
+  }
+
+  .footer-actions {
+    justify-content: flex-end;
+  }
+}

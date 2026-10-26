@@ -1,0 +1,485 @@
+<div class="row justify-content-center py-4">
+  <div class="col-12 col-lg-12">
+    <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+      
+      <!-- Card Header -->
+      <div class="card-header bg-white border-bottom py-3 px-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div class="d-flex align-items-center gap-2">
+          <h5 class="card-title mb-0 fw-bold text-dark d-flex align-items-center">
+            <i class="bi bi-people-fill text-primary me-2"></i>
+            Employee List
+          </h5>
+          <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-1">
+            Total: {{ totalRecords || filteredEmployees.length }}
+          </span>
+        </div>
+
+        <!-- AI Assistant Header Trigger -->
+        <label for="ai-widget-toggle" class="btn btn-sm ai-header-trigger-btn d-inline-flex align-items-center gap-2 shadow-sm" role="button" title="Open AI Assistant">
+          <span class="ai-header-sparkle"><i class="bi bi-stars"></i></span>
+          <span class="fw-semibold">AI Assistant</span>
+          <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2 py-0">Online</span>
+        </label>
+      </div>
+
+      <!-- Card Body -->
+      <div class="card-body p-4">
+        
+        <!-- Search Input -->
+        <div class="row mb-3">
+          <div class="col-md-6 col-lg-5">
+            <div class="input-group">
+              <span class="input-group-text bg-light border-end-0 text-muted">
+                <i class="bi bi-search"></i>
+              </span>
+              <input 
+                type="text" 
+                class="form-control bg-light border-start-0 ps-0" 
+                placeholder="Search by name, email, or mobile..." 
+                [(ngModel)]="searchTerm" 
+                (input)="onSearch()">
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-7">
+            <div class="mt-1 d-flex justify-content-end">
+              <a class="btn btn-sm btn-primary" (click)="editEmployee(null)">
+                <i class="bi bi-plus"></i>Add Employee
+              </a>&nbsp;
+               <a class="btn btn-sm btn-success" *ngIf="!isExporting && exportProgress !== 100; else processing" (click)="startExport()">
+                <i class="bi bi-import"></i>Import Employee
+              </a>
+              <ng-template #processing>
+                <div class="d-flex align-items-center" *ngIf="isExporting">
+                  <div class="spinner-border spinner-border-sm text-success me-2" role="status"></div>
+                  <span>{{ exportStatus }} ({{ exportProgress }}%)</span>
+                </div>
+                <div class="d-flex align-items-center" *ngIf="!isExporting && exportProgress == 100">
+      
+                  <a (click)="download(exportFileName)" class="btn btn-sm btn-outline-success">
+                    <i class="bi bi-download"></i> Download
+                  </a>
+                </div>
+              </ng-template>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-responsive border rounded-3">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light text-secondary text-uppercase fw-semibold small">
+              <tr>
+                <th scope="col" style="width: 70px;" class="text-center">Sl#</th>
+                <th scope="col" class="sortable-header" (click)="sortColumn('empName')">
+                  Name &nbsp;<span class="sort-icon">{{ sortDirection == 'asc' ? '⬆️' : '⬇️' }}</span>
+                </th>
+                <th scope="col" class="sortable-header" (click)="sortColumn('emailId')">
+                  Email &nbsp;<span class="sort-icon">{{ sortDirection == 'asc' ? '⬆️' : '⬇️' }}</span>
+                </th>
+                <th scope="col" class="sortable-header" (click)="sortColumn('mobileNo')">
+                  Mobile &nbsp;<span class="sort-icon">{{ sortDirection == 'asc' ? '⬆️' : '⬇️' }}</span>
+                </th>
+                <th scope="col">Department</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Loading State -->
+              <tr *ngIf="isLoading">
+                <td colspan="5" class="text-center py-4 text-muted">
+                  <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div>
+                  <span>Loading employees...</span>
+                </td>
+              </tr>
+
+              <!-- Empty State -->
+              <tr *ngIf="!isLoading && filteredEmployees?.length === 0">
+                <td colspan="5" class="text-center py-4 text-muted">
+                  <i class="bi bi-info-circle me-1"></i> No employees found.
+                </td>
+              </tr>
+
+              <!-- Data Rows -->
+              <tr *ngFor="let er of filteredEmployees; let i = index;">
+                <td class="text-center">
+                  <span class="badge bg-light text-secondary border rounded-pill px-2 py-1">
+                    #{{ getcount(i) }}
+                  </span>
+                </td>
+                <td class="fw-semibold text-dark">{{ er.empName }}</td>
+                <td>
+                  <a *ngIf="er.emailId; else noEmail" [href]="'mailto:' + er.emailId" class="text-decoration-none text-body">
+                    <i class="bi bi-envelope text-primary me-1"></i>{{ er.emailId }}
+                  </a>
+                  <ng-template #noEmail><span class="text-muted small">-</span></ng-template>
+                </td>
+                <td>
+                  <a *ngIf="er.mobileNo; else noMobile" [href]="'tel:' + er.mobileNo" class="text-decoration-none text-body">
+                    <i class="bi bi-telephone text-success me-1"></i>{{ er.mobileNo }}
+                  </a>
+                  <ng-template #noMobile><span class="text-muted small">-</span></ng-template>
+                </td>
+                <td>
+                  <span class="badge bg-light text-dark border px-2 py-1">
+                    {{ er.department || 'General' }}
+                  </span>
+                </td>
+                <td><a class="btn btn-sm btn-primary" (click)="showModal(er)">Details</a>
+                <a class="btn btn-sm btn-success" (click)="editEmployee(er)"><i class="bi bi-pencil"></i></a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+      <!-- Card Footer -->
+      <div class="card-footer bg-white border-top py-3 px-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <small class="text-muted">
+          Showing <span class="fw-semibold text-dark">{{ filteredEmployees?.length || 0 }}</span> of <span class="fw-semibold text-dark">{{ totalRecords || filteredEmployees?.length || 0 }}</span> records
+        </small>
+        
+        <nav aria-label="Page navigation">
+          <ul class="pagination pagination-sm mb-0">
+
+          
+<!-- Previous -->
+<li class="page-item" [class.disabled]="currentPage === 1">
+  <button
+    class="page-link"
+    (click)="goToPage(currentPage - 1)"
+    [disabled]="currentPage === 1">
+    Previous
+  </button>
+</li>
+
+<!-- First Page -->
+<li class="page-item" *ngIf="currentPage > 3">
+  <button class="page-link" (click)="goToPage(1)">1</button>
+</li>
+
+<!-- Left Ellipsis -->
+<li class="page-item disabled" *ngIf="currentPage > 4">
+  <span class="page-link">...</span>
+</li>
+
+<!-- Visible Pages -->
+<li
+  class="page-item"
+  *ngFor="let page of visiblePages"
+  [class.active]="currentPage === page">
+  <button class="page-link" (click)="goToPage(page)">
+    {{ page }}
+  </button>
+</li>
+
+<!-- Right Ellipsis -->
+<li
+  class="page-item disabled"
+  *ngIf="currentPage < totalPages - 3">
+  <span class="page-link">...</span>
+</li>
+
+<!-- Last Page -->
+<li class="page-item" *ngIf="currentPage < totalPages - 2">
+  <button class="page-link" (click)="goToPage(totalPages)">
+    {{ totalPages }}
+  </button>
+</li>
+
+<!-- Next -->
+<li class="page-item" [class.disabled]="currentPage === totalPages">
+  <button
+    class="page-link"
+    (click)="goToPage(currentPage + 1)"
+    [disabled]="currentPage === totalPages">
+    Next
+  </button>
+</li>
+
+
+          </ul>
+        </nav>
+      </div>
+
+    </div>
+  </div>
+</div>
+<!--Employee Modal-->
+<app-employee-modal  #empModal></app-employee-modal>
+<!--Employee Add Form Modal-->
+<app-employee-form  #empFormModal (formSubmitted)="getEmployees()"></app-employee-form>
+
+<!-- ======================================================== -->
+<!--                AI COPILOT / ASSISTANT UI                 -->
+<!-- ======================================================== -->
+<aside class="ai-assistant-wrapper" aria-label="AI Employee Assistant">
+  
+  <!-- CSS State Controller: Window Open/Close Toggle -->
+  <input type="checkbox" id="ai-widget-toggle" class="ai-toggle-state d-none" />
+
+  <!-- Floating Launcher (FAB) -->
+  <label for="ai-widget-toggle" class="ai-fab-launcher" role="button" title="Toggle AI Assistant">
+    <span class="ai-fab-glow-ring"></span>
+    <span class="ai-fab-icon-wrapper">
+      <i class="bi bi-robot ai-icon-default"></i>
+      <i class="bi bi-x-lg ai-icon-close"></i>
+    </span>
+    <span class="ai-fab-label d-none d-sm-inline-flex">
+      <span class="ai-fab-title">Ask AI</span>
+      <span class="ai-fab-status-dot"></span>
+    </span>
+  </label>
+
+  <!-- AI Chat Window -->
+  <section class="ai-chat-window shadow-lg">
+    
+    <!-- Window Header -->
+    <header class="ai-chat-header d-flex align-items-center justify-content-between px-3 py-3">
+      <div class="d-flex align-items-center gap-3">
+        <div class="ai-avatar-badge position-relative">
+          <div class="ai-avatar-ring">
+            <i class="bi bi-robot text-white"></i>
+          </div>
+          <span class="ai-status-indicator" title="AI Copilot Online"></span>
+        </div>
+        <div>
+          <div class="d-flex align-items-center gap-1">
+            <h6 class="mb-0 fw-bold text-white fs-6">Employee AI Copilot</h6>
+            <i class="bi bi-patch-check-fill text-info small" title="Verified Assistant"></i>
+          </div>
+          <div class="ai-header-subtitle text-white-50 small">
+            Smart Directory Assistant • Ready
+          </div>
+        </div>
+      </div>
+
+      <!-- Header Controls -->
+      <div class="d-flex align-items-center gap-1">
+        <!-- New / Reset Chat Button -->
+        <button 
+          type="button" 
+          class="btn btn-sm ai-btn-control text-white-50" 
+          (click)="clearAiChat()" 
+          title="Reset conversation">
+          <i class="bi bi-arrow-counterclockwise"></i>
+        </button>
+        <!-- Close Window Button -->
+        <label for="ai-widget-toggle" class="btn btn-sm ai-btn-control text-white-50 mb-0" role="button" title="Close Assistant">
+          <i class="bi bi-x-lg"></i>
+        </label>
+      </div>
+    </header>
+
+    <!-- Real-time Status / Stats Strip -->
+    <div class="ai-status-strip px-3 py-2 d-flex align-items-center justify-content-between text-muted small border-bottom">
+      <span class="d-flex align-items-center gap-1">
+        <i class="bi bi-database text-primary"></i>
+        <strong>{{ totalRecords || filteredEmployees.length }}</strong> Total
+      </span>
+      <span class="d-flex align-items-center gap-1">
+        <i class="bi bi-file-earmark-text text-success"></i>
+        Page <strong>{{ currentPage }}</strong> of <strong>{{ totalPages || 1 }}</strong>
+      </span>
+      <span class="d-flex align-items-center gap-1 text-success">
+        <span class="ai-pulse-dot"></span> Live
+      </span>
+    </div>
+
+    <!-- Chat Messages Scroll Area -->
+    <div class="ai-chat-body p-3">
+      
+      <!-- Timestamp badge -->
+      <div class="text-center mb-3">
+        <span class="badge bg-light text-secondary border rounded-pill px-3 py-1 small fw-normal">
+          <i class="bi bi-stars text-warning me-1"></i> Antigravity AI Assistant
+        </span>
+      </div>
+
+      <!-- Welcome Message & Bot Intro -->
+      <div class="ai-message-row ai-msg-bot mb-3">
+        <div class="ai-msg-avatar">
+          <i class="bi bi-robot"></i>
+        </div>
+        <div class="ai-msg-content">
+          <div class="ai-msg-bubble shadow-sm">
+            <p class="mb-2 fw-semibold text-dark">
+              Hello! 👋 I'm your Employee Assistant.
+            </p>
+            <p class="mb-2 text-secondary small">
+              Type your query below to get instant AI answers, or pick a quick prompt:
+            </p>
+            <!-- Quick Suggestion Buttons in Welcome bubble -->
+            <div class="ai-prompt-chips d-flex flex-wrap gap-1 mt-2">
+              <button 
+                type="button" 
+                class="btn btn-sm ai-chip" 
+                (click)="fetchAiResponse('Database summary and statistics')">
+                <i class="bi bi-bar-chart-fill text-primary me-1"></i> Summary & Stats
+              </button>
+              <button 
+                type="button" 
+                class="btn btn-sm ai-chip" 
+                (click)="fetchAiResponse('How to search or filter employees?')">
+                <i class="bi bi-search text-success me-1"></i> Search Guide
+              </button>
+              <button 
+                type="button" 
+                class="btn btn-sm ai-chip" 
+                (click)="fetchAiResponse('How can I export employee records?')">
+                <i class="bi bi-download text-info me-1"></i> Export Data
+              </button>
+              <button 
+                type="button" 
+                class="btn btn-sm ai-chip" 
+                (click)="fetchAiResponse('How to add a new employee?')">
+                <i class="bi bi-person-plus-fill text-warning me-1"></i> Add Employee
+              </button>
+            </div>
+          </div>
+          <span class="ai-msg-time">Assistant • Just now</span>
+        </div>
+      </div>
+
+      <!-- Conversation Messages (User Questions & AI Assistant Replies) -->
+      <ng-container *ngFor="let msg of chatMessages">
+        
+        <!-- User Message Bubble -->
+        <div class="ai-message-row ai-msg-user mb-3" *ngIf="msg.sender === 'user'">
+          <div class="ai-msg-content">
+            <div class="ai-msg-bubble shadow-sm">
+              <p class="mb-0 text-white" style="white-space: pre-wrap; word-break: break-word;">{{ msg.text }}</p>
+            </div>
+            <span class="ai-msg-time text-end d-block">You • {{ msg.time }}</span>
+          </div>
+          <div class="ai-msg-avatar user-avatar">
+            <i class="bi bi-person-fill"></i>
+          </div>
+        </div>
+
+        <!-- AI Assistant Reply Bubble -->
+        <div class="ai-message-row ai-msg-bot mb-3" *ngIf="msg.sender === 'assistant'">
+          <div class="ai-msg-avatar" [class.ai-msg-avatar-error]="msg.isError">
+            <i class="bi" [ngClass]="msg.isError ? 'bi-exclamation-triangle-fill text-danger' : 'bi-robot'"></i>
+          </div>
+          <div class="ai-msg-content">
+            <div class="ai-msg-bubble shadow-sm" [class.border-danger-subtle]="msg.isError">
+              <div class="d-flex align-items-center gap-1 mb-2">
+                <span class="badge rounded-pill px-2 py-0 small"
+                      [ngClass]="msg.isError ? 'bg-danger-subtle text-danger border border-danger-subtle' : 'bg-primary-subtle text-primary border border-primary-subtle'">
+                  {{ msg.isError ? 'AI Error' : 'AI Assistant Reply' }}
+                </span>
+                <span class="small text-muted" *ngIf="!msg.isError">Verified Response</span>
+              </div>
+              <div class="text-dark small" style="white-space: pre-wrap; word-break: break-word; line-height: 1.5;">
+                {{ msg.text }}
+              </div>
+            </div>
+            <span class="ai-msg-time">Assistant • {{ msg.time }}</span>
+          </div>
+        </div>
+
+      </ng-container>
+
+      <!-- AI Typing Indicator when request is pending -->
+      <div class="ai-message-row ai-msg-bot mb-3" *ngIf="isAiLoading">
+        <div class="ai-msg-avatar">
+          <i class="bi bi-robot"></i>
+        </div>
+        <div class="ai-msg-content">
+          <div class="ai-msg-bubble shadow-sm py-2">
+            <div class="d-flex align-items-center gap-2">
+              <div class="ai-typing-dots d-flex gap-1">
+                <span class="ai-dot"></span>
+                <span class="ai-dot"></span>
+                <span class="ai-dot"></span>
+              </div>
+              <span class="text-muted small">AI Assistant is replying...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Idle status indicator at bottom -->
+      <div class="ai-typing-indicator d-flex align-items-center gap-2 mt-auto pt-2 px-2" *ngIf="!isAiLoading">
+        <span class="ai-pulse-dot"></span>
+        <span class="text-muted small" style="font-size: 0.75rem;">AI Assistant ready</span>
+      </div>
+
+    </div>
+
+    <!-- Quick Prompt Pills Bar (Fixed right above input) -->
+    <div class="ai-quick-pills-bar px-3 py-2 border-top bg-light d-flex gap-1 overflow-x-auto">
+      <button 
+        type="button" 
+        class="btn btn-sm ai-pill-btn" 
+        (click)="fetchAiResponse('Database summary and count')">
+        📊 Stats
+      </button>
+      <button 
+        type="button" 
+        class="btn btn-sm ai-pill-btn" 
+        (click)="fetchAiResponse('How to search employees?')">
+        🔍 Search
+      </button>
+      <button 
+        type="button" 
+        class="btn btn-sm ai-pill-btn" 
+        (click)="fetchAiResponse('How to export employee records?')">
+        📥 Export
+      </button>
+      <button 
+        type="button" 
+        class="btn btn-sm ai-pill-btn" 
+        (click)="fetchAiResponse('How to add a new employee?')">
+        ➕ Add
+      </button>
+    </div>
+
+    <!-- Chat Input Footer -->
+    <footer class="ai-chat-footer p-3 bg-white border-top">
+      <div class="ai-input-group d-flex align-items-center gap-2">
+        <div class="ai-input-wrapper flex-grow-1 position-relative d-flex align-items-center">
+          <i class="bi bi-chat-left-dots-fill ai-input-prefix-icon text-muted"></i>
+          <input 
+            #aiUserInput 
+            type="text" 
+            class="form-control ai-text-input" 
+            placeholder="Type your question for AI..." 
+            aria-label="Ask AI Assistant"
+            [(ngModel)]="aiUserInputText"
+            (keydown.enter)="fetchAiResponse(aiUserInput.value); aiUserInput.value = ''" 
+            [disabled]="isAiLoading" />
+          <!-- Clear text button -->
+          <button 
+            type="button" 
+            class="btn btn-sm ai-btn-clear" 
+            *ngIf="aiUserInput.value"
+            (click)="aiUserInput.value = ''; aiUserInputText = ''" 
+            title="Clear text">
+            <i class="bi bi-x-circle-fill"></i>
+          </button>
+        </div>
+        <!-- Send Button -->
+        <button 
+          #triggerSendBtn 
+          type="button" 
+          class="btn ai-btn-send d-flex align-items-center justify-content-center" 
+          (click)="fetchAiResponse(aiUserInput.value); aiUserInput.value = ''" 
+          [disabled]="isAiLoading || !aiUserInput.value.trim()"
+          title="Send query to AI">
+          <i class="bi" [ngClass]="isAiLoading ? 'spinner-border spinner-border-sm' : 'bi-send-fill'"></i>
+        </button>
+      </div>
+      <div class="d-flex justify-content-between align-items-center mt-2 px-1">
+        <small class="text-muted" style="font-size: 0.7rem;">
+          Press <kbd class="bg-light text-dark border px-1 rounded">Enter</kbd> or click Send
+        </small>
+        <small class="text-muted" style="font-size: 0.7rem;">
+          <i class="bi bi-shield-check text-success me-1"></i>Directory Assistant
+        </small>
+      </div>
+    </footer>
+
+  </section>
+
+</aside>

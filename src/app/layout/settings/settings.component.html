@@ -1,0 +1,93 @@
+<div class="settings-page">
+  
+  <div class="d-flex align-items-center justify-content-between mb-4">
+    <div>
+      <h4 class="fw-bold text-dark mb-1">System & Portal Settings</h4>
+      <p class="text-muted small mb-0">Configure your account security, notification rules, and workspace preferences.</p>
+    </div>
+    <button type="button" class="btn btn-primary d-flex align-items-center gap-2 shadow-sm rounded-3" (click)="saveSettings()">
+      <i class="bi bi-check2-circle"></i> Save Preferences
+    </button>
+  </div>
+
+  <div *ngIf="saved" class="alert alert-success d-flex align-items-center gap-2 rounded-3 py-2 px-3 mb-4 shadow-sm">
+    <i class="bi bi-check-circle-fill"></i>
+    <span class="small fw-semibold">Settings updated successfully!</span>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-8">
+      
+      <!-- Account & Security Card -->
+      <div class="card border-0 shadow-sm rounded-3 mb-4">
+        <div class="card-header bg-white border-bottom py-3 px-4">
+          <h6 class="mb-0 fw-bold text-dark d-flex align-items-center gap-2">
+            <i class="bi bi-shield-lock-fill text-primary"></i> Security & Authentication
+          </h6>
+        </div>
+        <div class="card-body p-4">
+          <div class="d-flex align-items-center justify-content-between py-2 border-bottom">
+            <div>
+              <div class="fw-semibold text-dark small">Two-Factor Authentication (2FA)</div>
+              <div class="text-muted small">Enforce SMS or Authenticator verification on login.</div>
+            </div>
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" [(ngModel)]="twoFactorAuth">
+            </div>
+          </div>
+
+          <div class="d-flex align-items-center justify-content-between py-2 border-bottom">
+            <div>
+              <div class="fw-semibold text-dark small">Automated Session Timeout</div>
+              <div class="text-muted small">Sign out idle users automatically after 30 minutes.</div>
+            </div>
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" [(ngModel)]="autoSave">
+            </div>
+          </div>
+
+          <div class="d-flex align-items-center justify-content-between py-2">
+            <div>
+              <div class="fw-semibold text-dark small">Email Notifications & Alerts</div>
+              <div class="text-muted small">Receive security summaries and employee updates via email.</div>
+            </div>
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" [(ngModel)]="emailNotifications">
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- System Info Card -->
+    <div class="col-lg-4">
+      <div class="card border-0 shadow-sm rounded-3">
+        <div class="card-header bg-white border-bottom py-3 px-4">
+          <h6 class="mb-0 fw-bold text-dark d-flex align-items-center gap-2">
+            <i class="bi bi-info-circle-fill text-info"></i> Environment Information
+          </h6>
+        </div>
+        <div class="card-body p-4">
+          <div class="d-flex justify-content-between py-1 small">
+            <span class="text-muted">Application Version:</span>
+            <span class="fw-semibold text-dark">v2.6.4-prod</span>
+          </div>
+          <div class="d-flex justify-content-between py-1 small">
+            <span class="text-muted">Framework:</span>
+            <span class="fw-semibold text-dark">Angular 15.2</span>
+          </div>
+          <div class="d-flex justify-content-between py-1 small">
+            <span class="text-muted">UI Kit:</span>
+            <span class="fw-semibold text-dark">Bootstrap 5.3</span>
+          </div>
+          <div class="d-flex justify-content-between py-1 small">
+            <span class="text-muted">Active Role:</span>
+            <span class="badge bg-primary-subtle text-primary">Super Administrator</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

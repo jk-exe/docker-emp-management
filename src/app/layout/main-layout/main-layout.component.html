@@ -1,0 +1,31 @@
+<div class="app-layout d-flex flex-column min-vh-100 w-100">
+
+  <!-- Global Top Header -->
+  <app-header [sidebarCollapsed]="sidebarCollapsed" (toggleSidebar)="toggleSidebar()">
+  </app-header>
+
+  <!-- Body Content Layout (Sidebar + Main View Area) -->
+  <div class="body-layout d-flex flex-grow-1 position-relative">
+
+    <!-- Sidebar Navigation Drawer -->
+    <app-sidebar [isCollapsed]="sidebarCollapsed" [class.sidebar-collapsed]="sidebarCollapsed"
+      [class.mobile-open]="!sidebarCollapsed" (toggleCollapse)="toggleSidebar()" (closeMobile)="closeMobileSidebar()">
+    </app-sidebar>
+
+    <!-- Mobile Backdrop Dimmer (Shown only on small screens when sidebar is expanded) -->
+    <div class="sidebar-mobile-backdrop d-lg-none" *ngIf="!sidebarCollapsed" (click)="closeMobileSidebar()">
+    </div>
+
+    <!-- Main Dynamic Router Outlet Container -->
+    <main class="main-content flex-grow-1 p-0">
+      <div class="main-content-inner container px-0">
+        <router-outlet></router-outlet>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Global Footer -->
+  <app-footer class="mt-auto"></app-footer>
+
+</div>

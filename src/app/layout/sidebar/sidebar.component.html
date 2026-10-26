@@ -1,0 +1,124 @@
+<aside class="app-sidebar d-flex flex-column" [class.sidebar-collapsed]="isCollapsed">
+
+  <!-- ======================================================== -->
+  <!-- SIDEBAR BRAND HEADER                                     -->
+  <!-- ======================================================== -->
+  <div class="sidebar-header d-flex align-items-center justify-content-between flex-shrink-0">
+    <div class="d-flex align-items-center gap-2 overflow-hidden" routerLink="/dashboard" role="button">
+      <div class="sidebar-brand-icon rounded-3 d-flex align-items-center justify-content-center text-white flex-shrink-0">
+        <i class="bi bi-layers-half"></i>
+      </div>
+      <div class="sidebar-brand-text text-truncate" *ngIf="!isCollapsed">
+        <span class="fw-bold fs-6 text-white tracking-tight">WorkSphere</span>
+        <span class="sidebar-version-badge">v2.6</span>
+      </div>
+    </div>
+
+    <!-- Mobile Close Drawer Button (Only visible on small screens) -->
+    <button type="button" class="btn btn-sm btn-icon-sidebar d-lg-none text-white-50" (click)="onCloseMobile()"
+      title="Close sidebar">
+      <i class="bi bi-x-lg"></i>
+    </button>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- SIDEBAR NAVIGATION MENU AREA                             -->
+  <!-- ======================================================== -->
+  <div class="sidebar-nav-container flex-grow-1">
+
+    <!-- Section Label -->
+    <div class="nav-section-label" *ngIf="!isCollapsed">
+      Menu
+    </div>
+
+    <ul class="nav flex-column gap-1">
+
+      <!-- 1. DASHBOARD -->
+      <li class="nav-item">
+        <a class="nav-link d-flex align-items-center"
+          [class.justify-content-center]="isCollapsed"
+          [routerLink]="['/dashboard']"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          (click)="onCloseMobile()"
+          title="Dashboard Overview">
+          <span class="nav-icon-box d-flex align-items-center justify-content-center">
+            <i class="bi bi-grid-fill nav-icon"></i>
+          </span>
+          <span class="nav-text" *ngIf="!isCollapsed">Dashboard</span>
+        </a>
+      </li>
+
+      <!-- 2. EMPLOYEE MENU WITH SUBMENU -->
+      <li class="nav-item employee-menu-item">
+        <a class="nav-link parent-menu-link d-flex align-items-center"
+          [class.justify-content-center]="isCollapsed"
+          [class.menu-open]="isEmployeeMenuOpen"
+          (click)="toggleEmployeeMenu()"
+          role="button"
+          [attr.aria-expanded]="isEmployeeMenuOpen"
+          title="Employee Management">
+          <div class="d-flex align-items-center flex-grow-1 overflow-hidden" [class.justify-content-center]="isCollapsed">
+            <span class="nav-icon-box d-flex align-items-center justify-content-center">
+              <i class="bi bi-people-fill nav-icon"></i>
+            </span>
+            <span class="nav-text fw-medium" *ngIf="!isCollapsed">Employees</span>
+          </div>
+          <i class="bi bi-chevron-down submenu-arrow"
+            [class.rotate-180]="isEmployeeMenuOpen"
+            *ngIf="!isCollapsed">
+          </i>
+        </a>
+
+        <!-- Submenu -->
+        <div class="submenu-wrapper" *ngIf="isEmployeeMenuOpen && !isCollapsed">
+          <ul class="nav flex-column submenu-list">
+            <li class="nav-item">
+              <a class="nav-link submenu-link d-flex align-items-center"
+                [routerLink]="['/employee/emplist']"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: false }"
+                (click)="onCloseMobile()"
+                title="Employee List">
+                <i class="bi bi-circle-fill submenu-dot"></i>
+                <span class="submenu-text">Employee List</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </li>
+
+      <!-- 3. REPORTS & AUDIT -->
+      <li class="nav-item">
+        <a class="nav-link d-flex align-items-center"
+          [class.justify-content-center]="isCollapsed"
+          [routerLink]="['/dashboard']"
+          (click)="onCloseMobile()"
+          title="Reports & Audit">
+          <span class="nav-icon-box d-flex align-items-center justify-content-center">
+            <i class="bi bi-bar-chart-line-fill nav-icon"></i>
+          </span>
+          <span class="nav-text" *ngIf="!isCollapsed">Reports & Audit</span>
+        </a>
+      </li>
+
+      <!-- 4. SETTINGS -->
+      <li class="nav-item">
+        <a class="nav-link d-flex align-items-center"
+          [class.justify-content-center]="isCollapsed"
+          [routerLink]="['/settings']"
+          routerLinkActive="active"
+          (click)="onCloseMobile()"
+          title="System Settings">
+          <span class="nav-icon-box d-flex align-items-center justify-content-center">
+            <i class="bi bi-gear-fill nav-icon"></i>
+          </span>
+          <span class="nav-text" *ngIf="!isCollapsed">Settings</span>
+        </a>
+      </li>
+
+    </ul>
+
+  </div>
+
+</aside>

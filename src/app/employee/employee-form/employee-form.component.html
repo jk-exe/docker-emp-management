@@ -1,0 +1,549 @@
+<!-- Employee Form Modal Pop-up -->
+<div
+  class="modal fade"
+  #employeeFormModal
+  id="employeeFormModal"
+  tabindex="-1"
+  aria-labelledby="employeeFormModalLabel"
+  aria-hidden="true">
+  
+  <div class="modal-dialog modal-dialog-centered modal-custom-width">
+    <div class="modal-content modal-card shadow-lg border-0 rounded-4">
+      
+      <!-- Hidden Radio Controllers for Pure CSS Multi-Step Navigation -->
+      <input type="radio" name="wizardStep" id="stepRadio1" class="d-none" checked>
+      <input type="radio" name="wizardStep" id="stepRadio2" class="d-none">
+      <input type="radio" name="wizardStep" id="stepRadio3" class="d-none">
+      <input type="radio" name="wizardStep" id="stepRadio4" class="d-none">
+
+      <!-- Modal Header -->
+      <div class="modal-header-custom d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center gap-3">
+          <div class="header-icon-box">
+            <i class="bi bi-person-fill"></i>
+          </div>
+          <div>
+            <h5 class="modal-title-custom" id="employeeFormModalLabel">
+              Employee Information
+            </h5>
+            <p class="modal-subtitle-custom">
+              Manage employee profile and employment details
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="btn-close-minimal shadow-none"
+          data-bs-dismiss="modal"
+          aria-label="Close">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <!-- Stepper / Tabs Bar -->
+      <div class="stepper-bar">
+        <!-- Step 1: Personal Details -->
+        <label for="stepRadio1" class="step-tab tab-1" title="Go to Personal Details">
+          <span class="step-circle">1</span>
+          <span class="step-label">Personal Details</span>
+          <span class="step-err-badge" *ngIf="(empName?.invalid && empName?.touched) || (emailId?.invalid && emailId?.touched) || (mobileNo?.invalid && mobileNo?.touched)">!</span>
+          <div class="step-indicator"></div>
+        </label>
+
+        <div class="step-divider"></div>
+
+        <!-- Step 2: Work Details -->
+        <label for="stepRadio2" class="step-tab tab-2" title="Go to Work Details">
+          <span class="step-circle">2</span>
+          <span class="step-label">Work Details</span>
+          <span class="step-err-badge" *ngIf="(departmentId?.invalid && departmentId?.touched) || (status?.invalid && status?.touched)">!</span>
+          <div class="step-indicator"></div>
+        </label>
+
+        <div class="step-divider"></div>
+
+        <!-- Step 3: Skills & Expertise -->
+        <label for="stepRadio3" class="step-tab tab-3" title="Go to Skills & Expertise">
+          <span class="step-circle">3</span>
+          <span class="step-label">Skills & Expertise</span>
+          <span class="step-err-badge" *ngIf="(empForm.get('primarySkills')?.invalid && empForm.get('primarySkills')?.touched) || (empForm.get('secondrySkills')?.invalid && empForm.get('secondrySkills')?.touched)">!</span>
+          <div class="step-indicator"></div>
+        </label>
+
+        <div class="step-divider"></div>
+
+        <!-- Step 4: Additional Details -->
+        <label for="stepRadio4" class="step-tab tab-4" title="Go to Additional Details">
+          <span class="step-circle">4</span>
+          <span class="step-label">Additional Details</span>
+          <span class="step-err-badge" *ngIf="address?.invalid && address?.touched">!</span>
+          <div class="step-indicator"></div>
+        </label>
+      </div>
+
+      <!-- Modal Body / Form -->
+      <form [formGroup]="empForm" (ngSubmit)="onSubmit()">
+        <div class="modal-body-custom">
+          
+          <!-- STEP 1 PANEL: Personal Details -->
+          <div class="step-panel panel-1">
+            <div class="row g-3 g-md-4">
+              
+              <!-- Full Name -->
+              <div class="col-12 col-md-6 field-group">
+                <label for="empName" class="field-label">
+                  Full Name <span class="text-danger">*</span>
+                </label>
+                <div class="field-box" [class.is-invalid]="empName?.touched && empName?.invalid">
+                  <i class="bi bi-person field-icon"></i>
+                  <input
+                    type="text"
+                    class="field-control"
+                    id="empName"
+                    name="empName"
+                    placeholder="e.g. Claire Marquardt"
+                    formControlName="empName"
+                    required />
+                </div>
+                <div class="field-error-msg" *ngIf="empName?.touched && empName?.hasError('required')">
+                  <i class="bi bi-exclamation-circle-fill"></i> Employee name is required.
+                </div>
+              </div>
+              <!-- Gender (Visual field matching mockup) -->
+              <div class="col-12 col-md-6 field-group">
+                <label for="gender" class="field-label">
+                  Gender
+                </label>
+                <div class="field-box"[class.is-invalid]="gender?.touched && gender?.hasError('required')">
+                  <i class="bi bi-person-circle field-icon"></i>
+                  <select class="field-control field-select" id="gender" formControlName="gender">
+                    <option value="" disabled>Select gender</option>
+                    <option value="1">Male</option>
+                    <option value="2">Female</option>
+                    <option value="3">Other</option>
+                  </select>
+                  <i class="bi bi-chevron-down field-chevron"></i>
+                </div>
+                 <div class="field-error-msg" *ngIf="gender?.touched && gender?.hasError('required')">
+                  <i class="bi bi-exclamation-circle-fill"></i> Gender is required.
+                </div>
+              </div>
+              <!-- Date of Birth (Visual field matching mockup) -->
+              <div class="col-12 col-md-6 field-group">
+                <label for="dob" class="field-label">
+                  Date of Birth
+                </label>
+                <div class="field-box" [class.is-invalid]="dob?.touched && dob?.hasError('required')">
+                  <i class="bi bi-calendar3 field-icon"></i>
+                  <input
+                    type="date"
+                    class="field-control"
+                    id="dob"
+                    formControlName="dob"
+                    placeholder="DD/MM/YYYY" />
+                </div>
+                 <div class="field-error-msg" *ngIf="dob?.touched && dob?.hasError('required')">
+                  <i class="bi bi-exclamation-circle-fill"></i> Date of Birth is required.
+                </div>
+              </div>
+              <!-- Email Address -->
+              <div class="col-12 col-md-6 field-group">
+                <label for="emailId" class="field-label">
+                  Email Address <span class="text-danger">*</span>
+                </label>
+                <div class="field-box" [class.is-invalid]="emailId?.touched && emailId?.invalid">
+                  <i class="bi bi-envelope field-icon"></i>
+                  <input
+                    type="email"
+                    class="field-control"
+                    id="emailId"
+                    name="emailId"
+                    placeholder="e.g. Brent_Schulist54@gmail.com"
+                    formControlName="emailId"
+                    required />
+                </div>
+                <div class="field-error-msg" *ngIf="emailId?.touched && emailId?.hasError('required')">
+                  <i class="bi bi-exclamation-circle-fill"></i> Email is required.
+                </div>
+                <div class="field-error-msg" *ngIf="emailId?.touched && emailId?.hasError('email')">
+                  <i class="bi bi-exclamation-circle-fill"></i> Email is invalid.
+                </div>
+                <div class="field-error-msg" *ngIf="emailId?.touched && emailId?.hasError('maxLength')">
+                  <i class="bi bi-exclamation-circle-fill"></i> Email should not exceed 150 characters.
+                </div>
+                <div class="field-error-msg" *ngIf="emailId?.touched && emailId?.hasError('unique')">
+                  <i class="bi bi-exclamation-circle-fill"></i> Email already exists.
+                </div>
+              </div>
+
+              <!-- Mobile Number -->
+              <div class="col-12 col-md-6 field-group">
+                <label for="mobileNo" class="field-label">
+                  Mobile Number <span class="text-danger">*</span>
+                </label>
+                <div class="field-box" [class.is-invalid]="mobileNo?.touched && mobileNo?.invalid">
+                  <i class="bi bi-telephone field-icon"></i>
+                  <input
+                    type="text"
+                    maxlength="10"
+                    class="field-control"
+                    id="mobileNo"
+                    name="mobileNo"
+                    placeholder="e.g. 9587372779"
+                    formControlName="mobileNo"
+                    required />
+                </div>
+                <div class="field-error-msg" *ngIf="mobileNo?.touched && mobileNo?.hasError('required')">
+                  <i class="bi bi-exclamation-circle-fill"></i> Mobile number is required.
+                </div>
+                <div class="field-error-msg" *ngIf="mobileNo?.touched && mobileNo?.hasError('pattern')">
+                  <i class="bi bi-exclamation-circle-fill"></i> Mobile number is invalid (10 digits only).
+                </div>
+                <div class="field-error-msg" *ngIf="mobileNo?.touched && mobileNo?.hasError('minLength')">
+                  <i class="bi bi-exclamation-circle-fill"></i> Mobile number should be 10 digits.
+                </div>
+                <div class="field-error-msg" *ngIf="mobileNo?.touched && mobileNo?.hasError('unique')">
+                  <i class="bi bi-exclamation-circle-fill"></i> Mobile number already exists.
+                </div>
+              </div>
+
+              
+
+              
+               <!-- Address Input (Textarea) -->
+              <div class="col-12 field-group">
+                <label for="address" class="field-label">
+                  Address <span class="text-danger">*</span>
+                </label>
+                <div class="field-box field-box-textarea" [class.is-invalid]="address?.touched && address?.invalid">
+                  <i class="bi bi-geo-alt-fill field-icon field-icon-textarea"></i>
+                  <textarea
+                    class="field-control field-textarea"
+                    id="address"
+                    name="address"
+                    formControlName="address"
+                    rows="3"
+                    placeholder="e.g. 60680 Zieme Lights"
+                    required></textarea>
+                </div>
+                <div class="field-error-msg" *ngIf="address?.touched && address?.hasError('required')">
+                  <i class="bi bi-exclamation-circle-fill"></i> Address is required.
+                </div>
+                <div class="field-error-msg" *ngIf="address?.touched && address?.hasError('minLength')">
+                  <i class="bi bi-exclamation-circle-fill"></i> Address is too short (minimum 10 characters).
+                </div>
+                <div class="field-error-msg" *ngIf="address?.touched && address?.hasError('maxLength')">
+                  <i class="bi bi-exclamation-circle-fill"></i> Address is too long (maximum 200 characters).
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 2 PANEL: Work Details -->
+          <div class="step-panel panel-2">
+            <div class="row g-3 g-md-4">
+              <!--date of joining-->
+               <div class="col-12 col-md-6 field-group">
+                <label for="dob" class="field-label">
+                  Date of Joining
+                </label>
+                <div class="field-box">
+                  <i class="bi bi-calendar3 field-icon"></i>
+                  <input
+                    type="date"
+                    class="field-control"
+                    id="dob"
+                    placeholder="DD/MM/YYYY"
+                    formControlName="doj" />
+                </div>
+                 <div class="field-error-msg" *ngIf="doj?.touched && doj?.hasError('required')">
+                  <i class="bi bi-exclamation-circle-fill"></i> Date of Joining is required.
+                </div>
+              </div>
+              <!-- Department Dropdown -->
+              <div class="col-12 col-md-6 field-group">
+                <label for="department" class="field-label">
+                  Department <span class="text-danger">*</span>
+                </label>
+                <div class="field-box" [class.is-invalid]="departmentId?.touched && departmentId?.invalid">
+                  <i class="bi bi-building field-icon"></i>
+                  <select
+                    class="field-control field-select"
+                    id="department"
+                    name="departmentId"
+                    formControlName="departmentId"
+                    required>
+                    <option value="" disabled selected>Select Department</option>
+                    <option [value]="opt.id" *ngFor="let opt of departments">{{opt.departmentName}}</option>
+                  </select>
+                  <i class="bi bi-chevron-down field-chevron"></i>
+                </div>
+                <div class="field-error-msg" *ngIf="departmentId?.touched && departmentId?.hasError('required')">
+                  <i class="bi bi-exclamation-circle-fill"></i> Department is required.
+                </div>
+              </div>
+              <!--designation-->
+              <div class="col-12 col-md-6 field-group">
+                <label for="designationId" class="field-label">
+                  Designation <span class="text-danger">*</span>
+                </label>
+                <div class="field-box" [class.is-invalid]="designationId?.touched && designationId?.invalid">
+                  <i class="bi bi-building field-icon"></i>
+                  <select
+                    class="field-control field-select"
+                    id="designationId"
+                    name="designationId"
+                    formControlName="designationId"
+                    required>
+                    <option value="" disabled selected>Select Designation</option>
+                    <option [value]="opt.id" *ngFor="let opt of designations">{{opt.designationTitle}}</option>
+                  </select>
+                  <i class="bi bi-chevron-down field-chevron"></i>
+                </div>
+                <div class="field-error-msg" *ngIf="designationId?.touched && designationId?.hasError('required')">
+                  <i class="bi bi-exclamation-circle-fill"></i> Designation is required.
+                </div>
+              </div>
+
+              <!-- Status Dropdown -->
+              <div class="col-12 col-md-6 field-group">
+                <label for="status" class="field-label">
+                  Employment Status <span class="text-danger">*</span>
+                </label>
+                <div class="field-box" [class.is-invalid]="status?.touched && status?.invalid">
+                  <i class="bi bi-shield-check field-icon"></i>
+                  <select
+                    class="field-control field-select"
+                    id="status"
+                    name="status"
+                    formControlName="status"
+                    required>
+                    <option value="" disabled selected>Select Status</option>
+                    <option value="1">Active</option>
+                    <option value="2">Inactive</option>
+                  </select>
+                  <i class="bi bi-chevron-down field-chevron"></i>
+                </div>
+                <div class="field-error-msg" *ngIf="status?.touched && status?.hasError('required')">
+                  <i class="bi bi-exclamation-circle-fill"></i> Employment status is required.
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- STEP 3 PANEL: Skills & Expertise -->
+          <div class="step-panel panel-3">
+            <div class="row g-3 g-md-4">
+
+              <!-- Primary Skills -->
+              <div class="col-12 field-group">
+                <label for="primarySkills" class="field-label">
+                  Primary Skills <span class="text-danger">*</span>
+                </label>
+                <div class="field-ng-container">
+                  <i class="bi bi-award-fill field-icon-ng"></i>
+                  <ng-select
+                    class="custom-ng-select"
+                    [class.is-invalid]="empForm.get('primarySkills')?.touched && empForm.get('primarySkills')?.invalid"
+                    [items]="skills"
+                    bindLabel="skillName"
+                    bindValue="id"
+                    placeholder="Select skills"
+                    formControlName="primarySkills"
+                    [multiple]="true"
+                    [closeOnSelect]="false"
+                    [clearable]="true">
+                  </ng-select>
+                </div>
+                <div class="field-error-msg" *ngIf="empForm.get('primarySkills')?.touched && empForm.get('primarySkills')?.hasError('required')">
+                  <i class="bi bi-exclamation-circle-fill"></i> Primary skills are required.
+                </div>
+              </div>
+
+              <!-- Secondary Skills -->
+              <div class="col-12 field-group">
+                <label for="secondrySkills" class="field-label">
+                  Secondary Skills <span class="text-danger">*</span>
+                </label>
+                <div class="field-ng-container">
+                  <i class="bi bi-award field-icon-ng"></i>
+                  <ng-select
+                    class="custom-ng-select"
+                    [class.is-invalid]="empForm.get('secondrySkills')?.touched && empForm.get('secondrySkills')?.invalid"
+                    [items]="secondrySkills"
+                    bindLabel="skillName"
+                    bindValue="id"
+                    placeholder="Select secondary skills"
+                    formControlName="secondrySkills"
+                    [multiple]="true"
+                    [closeOnSelect]="false"
+                    [clearable]="true">
+                  </ng-select>
+                </div>
+                <div class="field-error-msg" *ngIf="empForm.get('secondrySkills')?.touched && empForm.get('secondrySkills')?.hasError('required')">
+                  <i class="bi bi-exclamation-circle-fill"></i> Secondary skills are required.
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- STEP 4 PANEL: Additional Details -->
+          <div class="step-panel panel-4">
+            <div class="row g-3 g-md-4">
+              <div class="col-12 col-md-12 field-group">
+                <label for="education" class="field-label">
+                  Higher Education <span class="text-danger">*</span>
+                </label>
+                <div class="field-box" [class.is-invalid]="status?.touched && status?.invalid">
+                  <i class="bi bi-award field-icon"></i>
+                  <select
+                    class="field-control field-select"
+                    id="education"
+                    name="education"
+                    formControlName="education"
+                    required>
+                    <option value="" disabled selected >Select Education</option>
+                    <option [value]="opt.id" *ngFor="let opt of educationList">{{opt.qualification}}</option>
+                  </select>
+                  <i class="bi bi-chevron-down field-chevron"></i>
+                </div>
+                <div class="field-error-msg" *ngIf="education?.touched && education?.hasError('required')">
+                  <i class="bi bi-exclamation-circle-fill"></i>Education  is required.
+                </div>
+              </div>
+              <div class="col-12 col-md-12 field-group">
+                <label for="certification" class="field-label">
+                  Certification <span class="text-danger">*</span>
+                </label>
+                <div class="field-box">
+                  <i class="bi bi-award field-icon"></i>
+                  <input
+                    type="text"
+                    class="field-control"
+                    id="certification"
+                    name="certifications"
+                    placeholder=""
+                    formControlName="certifications"
+                    required 
+                    (keydown)="updateCertifications($event)"/>
+                </div>
+                <div *ngIf="certifications">
+                  <span class="badge bg-primary me-2 mb-2 mt-2" *ngFor="let cert of certifications;let i=index;">{{cert}}
+                      <button
+                        type="button"
+                        class="btn-close btn-close-white ms-2"
+                        aria-label="Remove certification"
+                        (click)="removeCertification(i)"
+                      ></button></span>&nbsp;
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="modal-footer-custom d-flex justify-content-between align-items-center">
+          <div class="required-note">
+            <span class="text-danger fw-bold">*</span> Required fields
+          </div>
+
+          <!-- Footer Actions for Step 1 -->
+          <div class="footer-actions actions-step-1 align-items-center gap-2">
+            <button
+              
+              type="button"
+              class="btn btn-cancel"
+              data-bs-dismiss="modal">
+              Cancel
+            </button>
+            <button
+              type="button"
+              class="btn btn-next"
+              [disabled]="isLoading"
+              (click)="gotoStep(1)">
+             Save & Next <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </div>
+
+          <!-- Footer Actions for Step 2 -->
+          <div class="footer-actions actions-step-2 align-items-center gap-2">
+            <button
+              type="button"
+              class="btn btn-cancel"
+              data-bs-dismiss="modal">
+              Cancel
+            </button>
+            <label (click)="gotoStep(1)" for="stepRadio1" class="btn btn-prev">
+              Previous
+            </label>
+          <button
+              type="button"
+              class="btn btn-next"
+              [disabled]="isLoading"
+              (click)="gotoStep(2)">
+             Save & Next <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </div>
+
+          <!-- Footer Actions for Step 3 -->
+          <div class="footer-actions actions-step-3 align-items-center gap-2">
+            <button
+              type="button"
+              class="btn btn-cancel"
+              data-bs-dismiss="modal">
+              Cancel
+            </button>
+            <label for="stepRadio2" (click)="gotoStep(2)" class="btn btn-prev">
+              Previous
+            </label>
+           <button
+              type="button"
+              class="btn btn-next"
+              [disabled]="isLoading"
+              (click)="gotoStep(3)">
+             Save & Next <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </div>
+
+          <!-- Footer Actions for Step 4 -->
+          <div class="footer-actions actions-step-4 align-items-center gap-2">
+            <button
+              type="button"
+              class="btn btn-cancel"
+              data-bs-dismiss="modal">
+              Cancel
+            </button>
+            <label for="stepRadio3" class="btn btn-prev"  (click)="gotoStep(3)">
+              Previous
+            </label>
+
+            <div class="d-flex align-items-center" *ngIf="!isLoading else loadingTemplate">
+              <button
+               (click)="gotoStep(4)"
+                type="submit"
+                class="btn btn-save">
+                <i class="bi bi-check2-circle me-1"></i>
+                Submit
+              </button>
+            </div>
+          </div>
+
+          <!-- Loading Template -->
+          <ng-template #loadingTemplate>
+            <div class="d-flex align-items-center gap-2 px-3 py-2 text-primary">
+              <div class="spinner-border spinner-border-sm" role="status"></div>
+              <span class="fw-semibold">Saving employee...</span>
+            </div>
+          </ng-template>
+
+        </div>
+      </form>
+
+    </div>
+  </div>
+</div>
