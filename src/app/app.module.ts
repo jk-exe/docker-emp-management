@@ -4,6 +4,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { EmployeeModule } from './employee/employee.module';
+import { ProjectModule } from './project/project.module';
 import { AuthModule } from './auth/auth.module';
 import { LayoutModule} from './layout/layout.module';
 import {HttpClientModule} from '@angular/common/http';
@@ -19,6 +20,7 @@ import { NgSelectModule } from '@ng-select/ng-select';
     BrowserModule,
     AppRoutingModule,
     EmployeeModule,
+    ProjectModule,
     LayoutModule,
     AuthModule,
     NgSelectModule

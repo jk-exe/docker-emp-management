@@ -18,8 +18,8 @@ export class EmployeeService {
     return this.http.post(this.apiurl+'employee/departments',{},{ headers, observe: 'response' });
   }
   saveEmployee(formData: any): Observable<HttpResponse<any>> {
-    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
-    return this.http.post(this.apiurl+'employee/save',formData,{ headers, observe: 'response' });
+    //const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.apiurl+'employee/save',formData,{  observe: 'response' });
   }
   exportEmployee(formData: any): Observable<HttpResponse<any>> {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });

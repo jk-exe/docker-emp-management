@@ -1,134 +1,175 @@
-<div class="login-wrapper min-vh-100 d-flex">
+<div class="login-page-root min-vh-100 d-flex">
   <div class="container-fluid p-0">
     <div class="row g-0 min-vh-100">
-      
-      <!-- ======================================================== -->
-      <!-- LEFT HERO BRAND PANEL (Visible on lg screens and up)     -->
-      <!-- ======================================================== -->
-      <div class="col-lg-6 col-xl-7 d-none d-lg-flex flex-column justify-content-between hero-brand-panel p-5 position-relative overflow-hidden">
-        <!-- Ambient Background Glows -->
-        <div class="ambient-glow glow-1"></div>
-        <div class="ambient-glow glow-2"></div>
-        <div class="mesh-pattern"></div>
 
-        <!-- Brand Top Bar -->
-        <div class="d-flex align-items-center gap-3 z-1">
-          <div class="brand-icon-box shadow-sm">
-            <i class="bi bi-layers-half text-white fs-4"></i>
+      <!-- ======================================================== -->
+      <!-- LEFT HERO: AI WORKPLACE MANAGEMENT CANVAS ANIMATION      -->
+      <!-- ======================================================== -->
+      <div class="col-lg-6 col-xl-7 d-none d-lg-flex flex-column justify-content-between canvas-hero-section p-5 position-relative overflow-hidden">
+        
+        <!-- Interactive Canvas for AI Neural Workplace Network -->
+        <canvas #aiCanvas class="ai-canvas-viewport"></canvas>
+
+        <!-- Ambient Atmospheric Lighting (Behind Canvas & Glass) -->
+        <div class="canvas-ambient-glow ambient-top-left"></div>
+        <div class="canvas-ambient-glow ambient-bottom-right"></div>
+        <div class="canvas-grid-overlay"></div>
+
+        <!-- Top Brand Bar (Overlay) -->
+        <header class="d-flex align-items-center justify-content-between z-2">
+          <div class="d-flex align-items-center gap-3">
+            <div class="brand-symbol shadow-lg">
+              <i class="bi bi-cpu-fill text-white fs-4"></i>
+            </div>
+            <div>
+              <div class="d-flex align-items-center gap-2">
+                <span class="fs-4 fw-bold text-white tracking-tight">WorkSphere</span>
+                <span class="badge ai-pill-badge px-2 py-1 small">
+                  <span class="ai-sparkle">✦</span> AI Workplace OS
+                </span>
+              </div>
+              <div class="text-white-50 small" style="font-size: 0.78rem;">Autonomous Workforce Orchestration</div>
+            </div>
           </div>
-          <div>
-            <span class="fs-4 fw-bold text-white tracking-wide">WorkSphere</span>
-            <span class="badge bg-white bg-opacity-20 text-white rounded-pill ms-2 px-2 py-1 small fw-normal border border-white border-opacity-25">
-              Enterprise v2.6
+
+          <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill hero-status-pill">
+            <span class="live-pulse-dot"></span>
+            <span class="text-white-50 small fw-medium" style="font-size: 0.76rem;">Neural Engine Active</span>
+          </div>
+        </header>
+
+        <!-- Center Hero Copy & Telemetry Glass Cards (Overlay) -->
+        <main class="hero-content-body my-auto py-4 z-2" style="max-width: 620px;">
+          <!-- <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill ai-tag-badge mb-3">
+            <i class="bi bi-robot text-info small"></i>
+            <span class="text-white-50 small fw-medium">Next-Gen Intelligent Workplace Infrastructure</span>
+          </div> -->
+
+          <!-- <h1 class="hero-headline text-white fw-bold mb-3">
+            Intelligent workforce management, powered by <span class="ai-gradient-text">Neural AI</span>.
+          </h1> -->
+
+          <!-- <p class="hero-description text-white-50 mb-4">
+            Autonomous team scheduling, smart skill graph matching, and cognitive copilots that keep your enterprise humming at peak performance.
+          </p> -->
+
+          <!-- Floating Glassmorphic AI Workplace Telemetry Badges -->
+          <div class="row g-3">
+            <!-- <div class="col-md-6">
+              <div class="ai-telemetry-card p-3 rounded-4">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <div class="card-icon-bubble bg-indigo">
+                    <i class="bi bi-diagram-3-fill text-primary"></i>
+                  </div>
+                  <span class="badge telemetry-status-badge text-success bg-success-subtle">
+                    ● Real-Time
+                  </span>
+                </div>
+                <h6 class="text-white fw-semibold mb-1 fs-6">Dynamic Talent Mesh</h6>
+                <p class="text-white-50 small mb-0" style="font-size: 0.8rem;">
+                  Cross-department skill graphs & automated project staffing at 99.4% precision.
+                </p>
+              </div>
+            </div> -->
+
+            <!-- <div class="col-md-6">
+              <div class="ai-telemetry-card p-3 rounded-4">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <div class="card-icon-bubble bg-cyan">
+                    <i class="bi bi-lightning-charge-fill text-info"></i>
+                  </div>
+                  <span class="badge telemetry-status-badge text-info bg-info-subtle">
+                    Autonomous
+                  </span>
+                </div>
+                <h6 class="text-white fw-semibold mb-1 fs-6">Cognitive Shift & Ops</h6>
+                <p class="text-white-50 small mb-0" style="font-size: 0.8rem;">
+                  Predictive scheduling balancing workload, time-zones, and employee preferences.
+                </p>
+              </div>
+            </div> -->
+          </div>
+        </main>
+
+        <!-- Bottom Trust & Compliance Bar (Overlay) -->
+        <footer class="hero-footer-bar d-flex align-items-center justify-content-between pt-3 border-top border-white border-opacity-10 z-2">
+          <div class="d-flex align-items-center gap-3 text-white-50 small" style="font-size: 0.78rem;">
+            <span class="d-inline-flex align-items-center gap-1">
+              <i class="bi bi-shield-check text-success"></i> Zero-Trust Architecture
+            </span>
+            <span>•</span>
+            <span class="d-inline-flex align-items-center gap-1">
+              <i class="bi bi-lock-fill text-info"></i> SOC-2 Type II Certified
+            </span>
+            <span>•</span>
+            <span class="d-inline-flex align-items-center gap-1">
+              <i class="bi bi-activity text-warning"></i> 99.99% High Availability
             </span>
           </div>
-        </div>
+          <span class="text-white-50 small" style="font-size: 0.76rem;">WorkSphere AI v3.2</span>
+        </footer>
 
-        <!-- Center Hero Headline & Feature Cards -->
-        <div class="hero-content my-auto py-5 z-1">
-          <div class="hero-pill-badge d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-4">
-            <span class="pulse-indicator"></span>
-            <span class="text-white-50 small fw-medium">Next-Gen Workspace Management</span>
-          </div>
-
-          <h1 class="display-5 fw-extrabold text-white mb-3 tracking-tight">
-            Seamless access to your <span class="gradient-text">workforce</span> & intelligent tools.
-          </h1>
-          <p class="lead text-white-50 mb-4 fs-6" style="max-width: 540px;">
-            Manage employee directories, streamline real-time operations, and interact with smart AI copilots in one unified platform.
-          </p>
-
-          <!-- Interactive Feature Cards -->
-          <div class="row g-3 mt-2" style="max-width: 600px;">
-            <div class="col-md-6">
-              <div class="feature-card p-3 rounded-4">
-                <div class="feature-icon mb-2">
-                  <i class="bi bi-shield-lock-fill text-info"></i>
-                </div>
-                <h6 class="text-white fw-semibold mb-1">Zero-Trust Security</h6>
-                <p class="text-white-50 small mb-0">End-to-end encryption with SSO & multi-factor verification.</p>
-              </div>
-            </div>
-            <div class="col-md-6">
-              <div class="feature-card p-3 rounded-4">
-                <div class="feature-icon mb-2">
-                  <i class="bi bi-robot text-warning"></i>
-                </div>
-                <h6 class="text-white fw-semibold mb-1">AI Directory Copilot</h6>
-                <p class="text-white-50 small mb-0">Instant querying, smart filtering, and automated reports.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Hero Bottom Trust Bar -->
-        <div class="hero-footer d-flex align-items-center justify-content-between pt-4 border-top border-white border-opacity-10 z-1">
-          <div class="d-flex align-items-center gap-2 text-white-50 small">
-            <i class="bi bi-check-circle-fill text-success"></i>
-            <span>SOC2 Type II Certified</span>
-            <span class="mx-2 opacity-50">•</span>
-            <i class="bi bi-lightning-charge-fill text-warning"></i>
-            <span>99.99% Guaranteed SLA</span>
-          </div>
-          <span class="text-white-50 small">© 2026 WorkSphere Technologies</span>
-        </div>
       </div>
 
       <!-- ======================================================== -->
-      <!-- RIGHT FORM PANEL (Login Box)                             -->
+      <!-- RIGHT PANEL: SIMPLE & ELEGANT AUTHENTICATION FORM        -->
       <!-- ======================================================== -->
-      <div class="col-12 col-lg-6 col-xl-5 d-flex align-items-center justify-content-center p-4 p-md-5 bg-white">
-        <div class="login-card-container w-100" style="max-width: 440px;">
-          
-          <!-- Mobile Brand Header (Visible only on small screens) -->
+      <div class="col-12 col-lg-6 col-xl-5 d-flex align-items-center justify-content-center p-4 p-md-5 bg-white auth-right-panel">
+        <div class="auth-card-wrapper w-100" style="max-width: 420px;">
+
+          <!-- Mobile Header (Visible only on < lg screens) -->
           <div class="d-flex d-lg-none align-items-center gap-2 mb-4">
-            <div class="brand-icon-box-mobile">
-              <i class="bi bi-layers-half text-primary fs-5"></i>
+            <div class="brand-symbol-sm shadow-sm">
+              <i class="bi bi-cpu-fill text-primary fs-5"></i>
             </div>
-            <span class="fs-4 fw-bold text-dark">WorkSphere</span>
-            <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-1 small">v2.6</span>
+            <div>
+              <div class="fw-bold text-dark fs-5">WorkSphere</div>
+              <div class="text-muted small" style="font-size: 0.75rem;">AI Workplace OS</div>
+            </div>
           </div>
 
-          <!-- Header Titles -->
-          <div class="mb-4">
-            <h2 class="fw-bold text-dark tracking-tight mb-2">Welcome back</h2>
+          <!-- Section Heading -->
+          <div class="auth-header mb-4">
+            <h2 class="auth-title fw-bold text-dark mb-2">Welcome back</h2>
             <p class="text-muted small mb-0">
-              Please enter your credentials to access your enterprise workspace.
+              Sign in with your workspace credentials to access your AI management dashboard.
             </p>
           </div>
 
-          <!-- Quick Fill Demo Pills (For convenient 1-click testing) -->
-          <div class="demo-pills-container p-2 rounded-3 bg-light border mb-4">
+          <!-- Elegant 1-Click Demo Fill Selector -->
+          <div class="demo-quick-bar p-2 rounded-3 bg-light border mb-4">
             <div class="d-flex align-items-center justify-content-between mb-1 px-1">
               <span class="text-muted small fw-medium" style="font-size: 0.75rem;">
-                <i class="bi bi-lightning-fill text-warning me-1"></i>Quick Demo Fill:
+                <i class="bi bi-stars text-primary me-1"></i>Quick Demo Access
               </span>
-              <span class="badge bg-secondary-subtle text-secondary small" style="font-size: 0.65rem;">1-Click</span>
+              <span class="badge bg-primary-subtle text-primary rounded-pill small" style="font-size: 0.65rem;">One-Click</span>
             </div>
             <div class="d-flex gap-2">
-              <button 
-                type="button" 
-                class="btn btn-sm btn-outline-secondary bg-white flex-grow-1 text-nowrap rounded-2 py-1"
+              <button
+                type="button"
+                id="demoAdminBtn"
+                class="btn btn-sm btn-outline-secondary bg-white flex-grow-1 text-nowrap rounded-2 py-1 demo-btn"
                 (click)="fillDemoCredentials('admin')">
-                <i class="bi bi-shield-check text-primary me-1"></i>Admin User
+                <i class="bi bi-shield-lock text-primary me-1"></i>Admin Role
               </button>
-              <button 
-                type="button" 
-                class="btn btn-sm btn-outline-secondary bg-white flex-grow-1 text-nowrap rounded-2 py-1"
+              <button
+                type="button"
+                id="demoEmployeeBtn"
+                class="btn btn-sm btn-outline-secondary bg-white flex-grow-1 text-nowrap rounded-2 py-1 demo-btn"
                 (click)="fillDemoCredentials('employee')">
-                <i class="bi bi-person text-success me-1"></i>Employee User
+                <i class="bi bi-person-badge text-success me-1"></i>Employee Role
               </button>
             </div>
           </div>
 
-          <!-- Feedback Alert Messages -->
+          <!-- Alert Notifications -->
           <div *ngIf="loginSuccess" class="alert alert-success d-flex align-items-center rounded-3 py-2 px-3 mb-3 border-0 shadow-sm animate-fade-in" role="alert">
-            <i class="bi bi-check-circle-fill me-2 fs-5"></i>
+            <i class="bi bi-check-circle-fill me-2 fs-5 text-success"></i>
             <div class="small fw-medium">{{ loginSuccess }}</div>
           </div>
 
           <div *ngIf="loginError" class="alert alert-danger d-flex align-items-center rounded-3 py-2 px-3 mb-3 border-0 shadow-sm animate-fade-in" role="alert">
-            <i class="bi bi-exclamation-triangle-fill me-2 fs-5"></i>
+            <i class="bi bi-exclamation-triangle-fill me-2 fs-5 text-danger"></i>
             <div class="small fw-medium">{{ loginError }}</div>
           </div>
 
@@ -136,120 +177,112 @@
           <!-- LOGIN FORM                                           -->
           <!-- ==================================================== -->
           <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
-            
-            <!-- 1. USERNAME FIELD -->
+
+            <!-- 1. USERNAME / EMAIL INPUT -->
             <div class="mb-3">
-              <div class="d-flex justify-content-between align-items-center mb-1">
-                <label for="usernameInput" class="form-label fw-semibold text-dark small mb-0">
-                  Username or Email <span class="text-danger">*</span>
-                </label>
-              </div>
-              <div class="input-group custom-input-group" [class.is-invalid]="isSubmitted && f['username'].errors">
-                <span class="input-group-text bg-transparent border-end-0 text-muted ps-3">
-                  <i class="bi bi-person text-secondary"></i>
+              <label for="usernameInput" class="form-label fw-semibold text-secondary small mb-1">
+                Workspace Email or Username
+              </label>
+              <div class="input-group elegant-input-group" [class.has-error]="isSubmitted && f['username'].errors">
+                <span class="input-group-text bg-transparent border-0 text-muted ps-3">
+                  <i class="bi bi-envelope text-secondary"></i>
                 </span>
                 <input
                   type="text"
                   id="usernameInput"
                   formControlName="username"
-                  class="form-control border-start-0 ps-2"
-                  [class.is-invalid]="isSubmitted && f['username'].errors"
+                  class="form-control border-0 ps-2"
                   placeholder="admin@company.com or username"
                   autocomplete="username"
                   required />
               </div>
-              <!-- Username Validation Error Feedback -->
-              <div *ngIf="isSubmitted && f['username'].errors" class="invalid-feedback d-flex align-items-center gap-1 mt-1 small">
-                <i class="bi bi-exclamation-circle-fill"></i>
-                <span *ngIf="f['username'].errors['required']">Username or email is required.</span>
+              <div *ngIf="isSubmitted && f['username'].errors" class="text-danger small mt-1 d-flex align-items-center gap-1">
+                <i class="bi bi-info-circle-fill"></i>
+                <span *ngIf="f['username'].errors['required']">Email or username is required.</span>
                 <span *ngIf="f['username'].errors['minlength']">Must be at least 3 characters.</span>
               </div>
             </div>
 
-            <!-- 2. PASSWORD FIELD -->
+            <!-- 2. PASSWORD INPUT -->
             <div class="mb-3">
               <div class="d-flex justify-content-between align-items-center mb-1">
-                <label for="passwordInput" class="form-label fw-semibold text-dark small mb-0">
-                  Password <span class="text-danger">*</span>
+                <label for="passwordInput" class="form-label fw-semibold text-secondary small mb-0">
+                  Password
                 </label>
+                <a
+                  href="javascript:void(0)"
+                  class="forgot-link text-decoration-none small fw-medium"
+                  (click)="openForgotPassword()"
+                  role="button">
+                  Forgot password?
+                </a>
               </div>
-              <div class="input-group custom-input-group" [class.is-invalid]="isSubmitted && f['password'].errors">
-                <span class="input-group-text bg-transparent border-end-0 text-muted ps-3">
+              <div class="input-group elegant-input-group" [class.has-error]="isSubmitted && f['password'].errors">
+                <span class="input-group-text bg-transparent border-0 text-muted ps-3">
                   <i class="bi bi-lock text-secondary"></i>
                 </span>
                 <input
                   [type]="showPassword ? 'text' : 'password'"
                   id="passwordInput"
                   formControlName="password"
-                  class="form-control border-start-0 border-end-0 ps-2"
-                  [class.is-invalid]="isSubmitted && f['password'].errors"
+                  class="form-control border-0 ps-2"
                   placeholder="Enter your password"
                   autocomplete="current-password"
                   required />
-                <!-- Password Toggle Eye Icon Button -->
                 <button
                   type="button"
-                  class="btn input-group-text bg-transparent border-start-0 text-muted pe-3 password-toggle-btn"
+                  class="btn input-group-text bg-transparent border-0 text-muted pe-3 password-toggle"
                   (click)="togglePasswordVisibility()"
                   [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
                   title="{{ showPassword ? 'Hide password' : 'Show password' }}">
                   <i class="bi" [ngClass]="showPassword ? 'bi-eye-slash-fill text-primary' : 'bi-eye text-secondary'"></i>
                 </button>
               </div>
-              <!-- Password Validation Error Feedback -->
-              <div *ngIf="isSubmitted && f['password'].errors" class="invalid-feedback d-flex align-items-center gap-1 mt-1 small">
-                <i class="bi bi-exclamation-circle-fill"></i>
+              <div *ngIf="isSubmitted && f['password'].errors" class="text-danger small mt-1 d-flex align-items-center gap-1">
+                <i class="bi bi-info-circle-fill"></i>
                 <span *ngIf="f['password'].errors['required']">Password is required.</span>
                 <span *ngIf="f['password'].errors['minlength']">Password must be at least 6 characters.</span>
               </div>
             </div>
 
-            <!-- REMEMBER ME & FORGOT PASSWORD ROW -->
-            <div class="d-flex justify-content-between align-items-center mb-4 pt-1">
+            <!-- REMEMBER ME CHECKBOX -->
+            <div class="d-flex align-items-center mb-4 pt-1">
               <div class="form-check">
-                <input 
-                  type="checkbox" 
-                  class="form-check-input custom-checkbox" 
-                  id="rememberMeCheck" 
+                <input
+                  type="checkbox"
+                  class="form-check-input elegant-checkbox"
+                  id="rememberMeCheck"
                   formControlName="rememberMe" />
                 <label class="form-check-label text-muted small user-select-none" for="rememberMeCheck">
-                  Remember me
+                  Keep me signed in on this device
                 </label>
               </div>
-              
-              <!-- FORGOT PASSWORD LINK -->
-              <a 
-                href="javascript:void(0)" 
-                class="forgot-password-link text-decoration-none small fw-semibold text-primary"
-                (click)="openForgotPassword()"
-                role="button">
-                Forgot password?
-              </a>
             </div>
 
             <!-- SUBMIT BUTTON -->
             <button
               type="submit"
-              class="btn btn-primary w-100 py-2 btn-login shadow-sm fw-semibold rounded-3 d-flex align-items-center justify-content-center gap-2 mb-4"
+              id="submitBtn"
+              class="btn btn-primary w-100 py-2 btn-elegant-submit shadow-sm fw-semibold rounded-3 d-flex align-items-center justify-content-center gap-2 mb-4"
               [disabled]="isLoading">
               <span *ngIf="isLoading" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
-              <span *ngIf="!isLoading">Sign in to Account</span>
+              <span *ngIf="!isLoading">Sign in to Workspace</span>
               <i *ngIf="!isLoading" class="bi bi-arrow-right"></i>
             </button>
 
             <!-- OR CONTINUE WITH DIVIDER -->
-            <div class="auth-divider position-relative text-center mb-4">
-              <span class="auth-divider-text bg-white px-3 text-muted small">or continue with</span>
+            <div class="elegant-divider position-relative text-center mb-4">
+              <span class="elegant-divider-text bg-white px-3 text-muted small">or continue with SSO</span>
             </div>
 
-            <!-- SOCIAL LOGIN BUTTONS -->
+            <!-- SINGLE SIGN-ON BUTTONS -->
             <div class="row g-2 mb-4">
               <div class="col-6">
-                <button 
-                  type="button" 
-                  class="btn btn-outline-secondary w-100 py-2 d-flex align-items-center justify-content-center gap-2 bg-white rounded-3 social-btn"
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary w-100 py-2 d-flex align-items-center justify-content-center gap-2 bg-white rounded-3 sso-btn"
                   (click)="fillDemoCredentials('admin')">
-                  <!-- Google Icon -->
+                  <!-- Google Logo -->
                   <svg width="18" height="18" viewBox="0 0 24 24">
                     <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/>
                     <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.34 24 12 24z"/>
@@ -260,11 +293,11 @@
                 </button>
               </div>
               <div class="col-6">
-                <button 
-                  type="button" 
-                  class="btn btn-outline-secondary w-100 py-2 d-flex align-items-center justify-content-center gap-2 bg-white rounded-3 social-btn"
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary w-100 py-2 d-flex align-items-center justify-content-center gap-2 bg-white rounded-3 sso-btn"
                   (click)="fillDemoCredentials('employee')">
-                  <!-- Microsoft Icon -->
+                  <!-- Microsoft Logo -->
                   <svg width="18" height="18" viewBox="0 0 24 24">
                     <rect x="1" y="1" width="10" height="10" fill="#F25022"/>
                     <rect x="13" y="1" width="10" height="10" fill="#7FBA00"/>
@@ -276,12 +309,12 @@
               </div>
             </div>
 
-            <!-- SIGN UP LINK -->
+            <!-- FOOTER INFO -->
             <div class="text-center pt-2">
-              <p class="text-muted small mb-0">
-                Don't have an account? 
-                <a href="javascript:void(0)" class="signup-link fw-bold text-primary text-decoration-none ms-1">
-                  Create an account
+              <p class="text-muted small mb-0" style="font-size: 0.8rem;">
+                Need enterprise workspace access?
+                <a href="javascript:void(0)" class="text-primary text-decoration-none fw-semibold ms-1">
+                  Contact Administrator
                 </a>
               </p>
             </div>
@@ -290,9 +323,9 @@
 
           <!-- Security Badge Footer -->
           <div class="mt-4 pt-3 border-top text-center">
-            <div class="d-inline-flex align-items-center gap-2 text-muted small" style="font-size: 0.75rem;">
+            <div class="d-inline-flex align-items-center gap-2 text-muted small" style="font-size: 0.74rem;">
               <i class="bi bi-shield-check text-success"></i>
-              <span>Protected by 256-bit SSL encryption & SOC-2 compliance</span>
+              <span>Secured by End-to-End Enterprise Encryption & SSO</span>
             </div>
           </div>
 
@@ -304,64 +337,64 @@
 </div>
 
 <!-- ============================================================ -->
-<!-- FORGOT PASSWORD MODAL (Self-contained, seamless overlay)     -->
+<!-- FORGOT PASSWORD MODAL (Sleek Minimal Overlay)                 -->
 <!-- ============================================================ -->
-<div 
-  *ngIf="showForgotPasswordModal" 
+<div
+  *ngIf="showForgotPasswordModal"
   class="modal-backdrop-custom d-flex align-items-center justify-content-center p-3 animate-fade-in"
   (click)="closeForgotPassword()">
-  
-  <div 
-    class="modal-card bg-white rounded-4 shadow-lg p-4 p-md-5 position-relative" 
-    style="max-width: 460px; width: 100%;"
+
+  <div
+    class="modal-card bg-white rounded-4 shadow-lg p-4 p-md-5 position-relative"
+    style="max-width: 440px; width: 100%;"
     (click)="$event.stopPropagation()">
-    
+
     <!-- Close button -->
-    <button 
-      type="button" 
-      class="btn-close position-absolute top-0 end-0 m-4" 
+    <button
+      type="button"
+      class="btn-close position-absolute top-0 end-0 m-4"
       aria-label="Close"
       (click)="closeForgotPassword()">
     </button>
 
     <!-- Modal Icon -->
     <div class="modal-icon-badge mb-3">
-      <i class="bi bi-key-fill text-primary fs-3"></i>
+      <i class="bi bi-shield-lock-fill text-primary fs-3"></i>
     </div>
 
     <!-- Modal Title -->
-    <h4 class="fw-bold text-dark mb-2">Reset Password</h4>
+    <h4 class="fw-bold text-dark mb-1">Reset Password</h4>
     <p class="text-muted small mb-4">
-      Enter the email address or username linked with your account and we will send you secure recovery instructions.
+      Enter the workspace email address linked to your account to receive a secure password recovery link.
     </p>
 
-    <!-- Success Message in Modal -->
+    <!-- Success Feedback in Modal -->
     <div *ngIf="forgotPasswordSuccess" class="alert alert-success rounded-3 py-3 px-3 mb-4 animate-fade-in">
       <div class="d-flex align-items-start gap-2">
         <i class="bi bi-check-circle-fill text-success fs-5 mt-1"></i>
         <div>
-          <h6 class="fw-bold mb-1 text-success">Reset Link Sent!</h6>
+          <h6 class="fw-bold mb-1 text-success">Recovery Link Dispatched</h6>
           <p class="small mb-0 text-secondary">
-            We've dispatched recovery steps to <strong>{{ forgotPasswordEmail }}</strong>. Please check your inbox and spam folder.
+            Instructions have been sent to <strong>{{ forgotPasswordEmail }}</strong>. Please check your inbox and corporate spam filter.
           </p>
         </div>
       </div>
     </div>
 
-    <!-- Input Form -->
+    <!-- Modal Form -->
     <div *ngIf="!forgotPasswordSuccess">
       <div class="mb-3">
-        <label for="resetEmail" class="form-label small fw-semibold text-dark">Account Email Address</label>
-        <div class="input-group custom-input-group">
-          <span class="input-group-text bg-transparent border-end-0 text-muted ps-3">
+        <label for="resetEmail" class="form-label small fw-semibold text-secondary">Workspace Email</label>
+        <div class="input-group elegant-input-group">
+          <span class="input-group-text bg-transparent border-0 text-muted ps-3">
             <i class="bi bi-envelope text-secondary"></i>
           </span>
-          <input 
-            type="email" 
+          <input
+            type="email"
             id="resetEmail"
-            class="form-control border-start-0 ps-2" 
-            [(ngModel)]="forgotPasswordEmail" 
-            placeholder="you@company.com" 
+            class="form-control border-0 ps-2"
+            [(ngModel)]="forgotPasswordEmail"
+            placeholder="name@company.com"
             required />
         </div>
         <div *ngIf="forgotPasswordSubmitted && (!forgotPasswordEmail || !forgotPasswordEmail.includes('@'))" class="text-danger small mt-1">
@@ -369,9 +402,9 @@
         </div>
       </div>
 
-      <button 
-        type="button" 
-        class="btn btn-primary w-100 py-2 rounded-3 fw-semibold d-flex align-items-center justify-content-center gap-2 mb-3"
+      <button
+        type="button"
+        class="btn btn-primary w-100 py-2 rounded-3 fw-semibold d-flex align-items-center justify-content-center gap-2 mb-3 btn-elegant-submit"
         (click)="handleForgotPasswordSubmit()"
         [disabled]="forgotPasswordLoading">
         <span *ngIf="forgotPasswordLoading" class="spinner-border spinner-border-sm" role="status"></span>
@@ -380,11 +413,12 @@
       </button>
     </div>
 
-    <button 
-      type="button" 
+    <button
+      type="button"
       class="btn btn-light w-100 py-2 rounded-3 text-secondary small fw-medium"
       (click)="closeForgotPassword()">
       Back to Sign In
     </button>
   </div>
 </div>
+

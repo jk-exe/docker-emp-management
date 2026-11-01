@@ -2,6 +2,7 @@ import { Component, Input, OnInit, OnDestroy, HostListener, ViewChild, ElementRe
 import { Modal } from 'bootstrap';
 import { FormBuilder, FormGroup, FormControl, Validators, Form } from '@angular/forms';
 import { EmployeeService } from '../services/employee.service';
+import { environment } from 'src/environments';
 @Component({
   selector: 'app-employee-form',
   templateUrl: './employee-form.component.html',
@@ -16,6 +17,7 @@ export class EmployeeFormComponent implements OnInit {
   @ViewChild('departmentId') departmentIdInput!: ElementRef;
   @ViewChild('empName') empNameInput!: ElementRef;
   @Output() formSubmitted: EventEmitter<any> = new EventEmitter<any>();
+  @ViewChild('profileImg')profileImg!:ElementRef<HTMLInputElement>;
   modal: any;
   employee: any;
   empForm: FormGroup;
@@ -28,6 +30,8 @@ export class EmployeeFormComponent implements OnInit {
   designations:any[]=[];
   educationList:any[]=[];
   currentStep:number=1;
+  profilePicture:any='';
+  apiUrl=environment.apiUrl;
   controlsByStep: { [key: number]: string[] } = {
     1: ['empName', 'emailId', 'mobileNo', 'address', 'gender', 'dob'],
     2: ['doj', 'departmentId', 'designationId', 'status'],
@@ -67,9 +71,12 @@ console.log('Gender errors:', this.gender?.errors);
     });
   }
   open(employee?: any) {
+    this.resetProfileImage();
     this.employee = employee;
     this.selectedEmpId = employee?.id || null;
     this.getDepartments();
+    this.setActiveRadio(1);
+    this.certifications=[];
     this.empForm.patchValue({
       empName: employee?.empName || '',
       emailId: employee?.emailId || '',
@@ -295,7 +302,7 @@ removeCertification(i:number){
       return;
     }
     console.log(step);
-    const controls = this.controlsByStep[step-1]||[];
+    const controls = this.controlsByStep[step]||[];
     console.log(controls);
     controls.forEach(element => {
       this.empForm.get(element)?.markAllAsTouched();
@@ -305,22 +312,37 @@ removeCertification(i:number){
     if(invalid){
       return;
     }
-    this.saveEmployee(step-1);
+    this.saveEmployee(step);
   }
   saveEmployee(step:number){
+    this.isLoading=true;
     const fields = this.controlsByStep[step] || [];
-    const payload: any = {};
-
-  fields.forEach(field => {
-    payload[field] = this.empForm.get(field)?.value;
-  });
-  payload.step=step;
-    if (this.selectedEmpId) {
-    payload.id = this.selectedEmpId;
+    const emp = this.empForm.value;
+    const formData = new FormData();
+    Object.keys(emp).forEach(key=>{
+      const value = emp[key];
+      if (value === null || value === undefined) {
+      return;
+      }
+     if (Array.isArray(value)) {
+    formData.append(key, JSON.stringify(value));
+  } else if (value !== null && typeof value === 'object') {
+    formData.append(key, JSON.stringify(value));
+  } else {
+    formData.append(key, value ?? '');
   }
-  console.log(payload);
-  this.employeeService.saveEmployee(payload).subscribe({
+    })
+      if (this.selectedEmpId) {
+        formData.append('id',String(this.selectedEmpId));
+      }
+      formData.append('step',String(step));
+      if (this.profilePicture) {
+      formData.append('profileImage', this.profilePicture);
+      }
+  console.log(formData,'payload');
+  this.employeeService.saveEmployee(formData).subscribe({
     next:(res:any)=>{
+      this.isLoading=false;
       if(res.status===200 || res.status==201){
         if(step==1 && !this.selectedEmpId){
             this.selectedEmpId = res.body.data.id;
@@ -329,13 +351,41 @@ removeCertification(i:number){
           this.currentStep++;
           this.setActiveRadio(this.currentStep);
         } else {
+          this.empForm.patchValue({
+                primarySkills: [],
+                secondrySkills: [],
+                certifications: []
+              });
+
           this.formSubmitted.emit();
+          this.empForm.reset();
           this.close();
         }
+        alert(res.body.message);
       }
     },
     error:(err:any)=>{
+      this.isLoading=false;
+         const errors = err.error.errors;
+          if (errors) {
+              if (errors?.emailId) {
+              this.empForm.get('emailId')?.setErrors({
+                ...this.empForm.get('emailId')?.errors,
+                unique: errors.emailId[0]
+              });
+              this.empForm.get('emailId')?.markAsTouched();
+            this.emailIdInput.nativeElement.focus();
+          }
 
+          if (errors?.mobileNo) {
+            this.empForm.get('mobileNo')?.setErrors({
+              ...this.empForm.get('mobileNo')?.errors,
+              unique: errors.mobileNo[0]
+            });
+             this.empForm.get('mobileNo')?.markAsTouched();
+            this.mobileNoInput.nativeElement.focus();
+          }
+          }
     }
   })
   }
@@ -348,7 +398,17 @@ removeCertification(i:number){
     radio.checked = true;
   }
 }
+onFileSelected(event: Event): void {
+  const input = event.target as HTMLInputElement;
+  this.profilePicture = input.files?.[0] ?? null;
+}
+resetProfileImage(): void {
+  this.profilePicture = null;
 
+  if (this.profileImg) {
+    this.profileImg.nativeElement.value = '';
+  }
+}
 }
 
 

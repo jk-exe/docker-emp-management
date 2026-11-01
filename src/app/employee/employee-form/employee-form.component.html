@@ -44,7 +44,7 @@
       <!-- Stepper / Tabs Bar -->
       <div class="stepper-bar">
         <!-- Step 1: Personal Details -->
-        <label for="stepRadio1" class="step-tab tab-1" title="Go to Personal Details">
+        <label class="step-tab tab-1" title="Go to Personal Details">
           <span class="step-circle">1</span>
           <span class="step-label">Personal Details</span>
           <span class="step-err-badge" *ngIf="(empName?.invalid && empName?.touched) || (emailId?.invalid && emailId?.touched) || (mobileNo?.invalid && mobileNo?.touched)">!</span>
@@ -54,7 +54,7 @@
         <div class="step-divider"></div>
 
         <!-- Step 2: Work Details -->
-        <label for="stepRadio2" class="step-tab tab-2" title="Go to Work Details">
+        <label  class="step-tab tab-2" title="Go to Work Details">
           <span class="step-circle">2</span>
           <span class="step-label">Work Details</span>
           <span class="step-err-badge" *ngIf="(departmentId?.invalid && departmentId?.touched) || (status?.invalid && status?.touched)">!</span>
@@ -64,7 +64,7 @@
         <div class="step-divider"></div>
 
         <!-- Step 3: Skills & Expertise -->
-        <label for="stepRadio3" class="step-tab tab-3" title="Go to Skills & Expertise">
+        <label class="step-tab tab-3" title="Go to Skills & Expertise">
           <span class="step-circle">3</span>
           <span class="step-label">Skills & Expertise</span>
           <span class="step-err-badge" *ngIf="(empForm.get('primarySkills')?.invalid && empForm.get('primarySkills')?.touched) || (empForm.get('secondrySkills')?.invalid && empForm.get('secondrySkills')?.touched)">!</span>
@@ -74,7 +74,7 @@
         <div class="step-divider"></div>
 
         <!-- Step 4: Additional Details -->
-        <label for="stepRadio4" class="step-tab tab-4" title="Go to Additional Details">
+        <label  class="step-tab tab-4" title="Go to Additional Details">
           <span class="step-circle">4</span>
           <span class="step-label">Additional Details</span>
           <span class="step-err-badge" *ngIf="address?.invalid && address?.touched">!</span>
@@ -83,7 +83,7 @@
       </div>
 
       <!-- Modal Body / Form -->
-      <form [formGroup]="empForm" (ngSubmit)="onSubmit()">
+      <form [formGroup]="empForm" (ngSubmit)="gotoStep(4)">
         <div class="modal-body-custom">
           
           <!-- STEP 1 PANEL: Personal Details -->
@@ -207,7 +207,32 @@
                   <i class="bi bi-exclamation-circle-fill"></i> Mobile number already exists.
                 </div>
               </div>
-
+              <!-- Profile Photo -->
+              <div class="col-12 col-md-6 field-group">
+                <label for="profilePhoto" class="field-label">
+                  Profile Photo <span class="text-muted fw-normal small">(Optional)</span>
+                </label>
+                <div class="field-box field-box-photo">
+                  <label for="profilePhoto" class="photo-avatar-preview flex-shrink-0" role="button" title="Upload Photo">
+                    <i class="bi bi-person-fill"></i>
+                    <span class="photo-camera-badge">
+                      <i class="bi bi-camera-fill"></i>
+                    </span>
+                  </label>
+                  <div class="photo-input-area flex-grow-1 overflow-hidden">
+                    <input
+                    (change)="onFileSelected($event)"
+                      type="file"
+                      id="profilePhoto"
+                      name="profilePhoto"
+                      class="photo-file-control"
+                      accept="image/png, image/jpeg, image/jpg, image/webp" />
+                  </div>
+                </div>
+                <div class="field-hint-msg">
+                  <i class="bi bi-info-circle"></i> Supported: JPG, PNG, WEBP (Max 2MB)
+                </div>
+              </div>
               
 
               
@@ -524,7 +549,6 @@
 
             <div class="d-flex align-items-center" *ngIf="!isLoading else loadingTemplate">
               <button
-               (click)="gotoStep(4)"
                 type="submit"
                 class="btn btn-save">
                 <i class="bi bi-check2-circle me-1"></i>

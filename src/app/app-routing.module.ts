@@ -19,7 +19,15 @@ const routes: Routes = [
         path: 'employee',
         loadChildren: () =>
           import('./employee/employee.module')
-            .then(m => m.EmployeeModule),canActivate: [AuthGuard]
+            .then(m => m.EmployeeModule),
+        canActivate: [AuthGuard]
+      },
+      {
+        path: 'project',
+        loadChildren: () =>
+          import('./project/project.module')
+            .then(m => m.ProjectModule),
+        canActivate: [AuthGuard]
       },
       {
         path: 'settings',

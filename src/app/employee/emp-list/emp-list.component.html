@@ -79,6 +79,7 @@
                   Mobile &nbsp;<span class="sort-icon">{{ sortDirection == 'asc' ? '⬆️' : '⬇️' }}</span>
                 </th>
                 <th scope="col">Department</th>
+                <th scope="col">Designation</th>
                 <th scope="col">Action</th>
               </tr>
             </thead>
@@ -105,7 +106,10 @@
                     #{{ getcount(i) }}
                   </span>
                 </td>
-                <td class="fw-semibold text-dark">{{ er.empName }}</td>
+                <td class="fw-semibold text-dark">{{ er.empName | titlecase}} <br/>
+                  <span class="badge bg-light text-dark border px-2 py-1" *ngIf="er.appStatus==0">
+                    {{ er.appStatusText || '' }}
+                  </span></td>
                 <td>
                   <a *ngIf="er.emailId; else noEmail" [href]="'mailto:' + er.emailId" class="text-decoration-none text-body">
                     <i class="bi bi-envelope text-primary me-1"></i>{{ er.emailId }}
@@ -120,7 +124,12 @@
                 </td>
                 <td>
                   <span class="badge bg-light text-dark border px-2 py-1">
-                    {{ er.department || 'General' }}
+                    {{ er.department || '--' }}
+                  </span>
+                </td>
+                 <td>
+                  <span class="badge bg-light text-dark border px-2 py-1">
+                    {{ er.designation || '--' }}
                   </span>
                 </td>
                 <td><a class="btn btn-sm btn-primary" (click)="showModal(er)">Details</a>

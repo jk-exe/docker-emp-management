@@ -1,17 +1,12 @@
-<div
-  class="modal fade"
-  id="employeeModal"
-  tabindex="-1"
-  aria-labelledby="employeeModalTitle"
-  aria-hidden="true"
+<div class="modal fade" id="employeeModal" tabindex="-1" aria-labelledby="employeeModalTitle" aria-hidden="true"
   #employeeModal>
-  
+
   <div class="modal-dialog modal-dialog-centered employee-modal-dialog">
     <div class="modal-content employee-modal-card">
 
       <!-- Modal Hero Header / Profile Banner -->
       <div class="modal-hero-header">
-        
+
         <!-- Top bar with tag & custom dismiss button -->
         <div class="header-top-bar">
           <div class="badge-tag">
@@ -19,12 +14,7 @@
             <span>Employee Profile</span>
           </div>
 
-          <button
-            type="button"
-            class="btn-close-custom"
-            data-bs-dismiss="modal"
-            (click)="close()"
-            aria-label="Close">
+          <button type="button" class="btn-close-custom" data-bs-dismiss="modal" (click)="close()" aria-label="Close">
             <i class="bi bi-x-lg"></i>
           </button>
         </div>
@@ -33,7 +23,12 @@
         <div class="profile-identity-wrapper">
           <div class="avatar-container">
             <div class="avatar-circle">
-              <i class="bi bi-person-fill"></i>
+              <img *ngIf="empDetails?.profileImg; else noimg"
+                [src]="apiUrl + 'employee/profile-image/' + empDetails.profileImg" alt="Employee profile"
+                class="profile-image" />
+              <ng-template #noimg>
+                <i class="bi bi-person-fill profile-icon"></i>
+              </ng-template>
             </div>
             <span class="avatar-badge-active" title="Active Status">
               <i class="bi bi-check-lg"></i>
@@ -44,7 +39,7 @@
             <h4 class="employee-name" id="employeeModalTitle">
               {{ empDetails?.empName || 'Employee Details' }}
             </h4>
-            
+
             <div class="employee-badges-row">
               <span class="pill-badge" *ngIf="empDetails?.designation">
                 <i class="bi bi-briefcase"></i>
@@ -62,7 +57,7 @@
 
       <!-- Modal Body / Structured Detail Cards -->
       <div class="modal-body-content">
-        
+
         <div class="section-label">Contact & Information</div>
 
         <div class="info-cards-grid">
@@ -122,7 +117,8 @@
             <div class="info-content">
               <div class="card-label">Email Address</div>
               <div class="card-value">
-                <a *ngIf="empDetails?.emailId; else noEmail" [href]="'mailto:' + empDetails?.emailId" class="contact-link">
+                <a *ngIf="empDetails?.emailId; else noEmail" [href]="'mailto:' + empDetails?.emailId"
+                  class="contact-link">
                   {{ empDetails?.emailId }}
                   <i class="bi bi-box-arrow-up-right"></i>
                 </a>
@@ -141,7 +137,8 @@
             <div class="info-content">
               <div class="card-label">Mobile Number</div>
               <div class="card-value">
-                <a *ngIf="empDetails?.mobileNo; else noMobile" [href]="'tel:' + empDetails?.mobileNo" class="contact-link">
+                <a *ngIf="empDetails?.mobileNo; else noMobile" [href]="'tel:' + empDetails?.mobileNo"
+                  class="contact-link">
                   {{ empDetails?.mobileNo }}
                   <i class="bi bi-telephone-outbound"></i>
                 </a>
@@ -193,11 +190,7 @@
           <span>Verified Employee Record</span>
         </div>
 
-        <button
-          type="button"
-          class="btn-close-modal"
-          data-bs-dismiss="modal"
-          (click)="close()">
+        <button type="button" class="btn-close-modal" data-bs-dismiss="modal" (click)="close()">
           <i class="bi bi-x"></i>
           Close
         </button>
