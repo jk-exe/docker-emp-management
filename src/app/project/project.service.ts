@@ -10,6 +10,12 @@ export class ProjectService {
   apiurl=environment.apiUrl;
   constructor(private http:HttpClient) { }
   uploadSrs(formData:any){
-     return this.http.post(this.apiurl+'employee/save',formData,{  observe: 'response' });
+     return this.http.post(this.apiurl+'project/uploadsrs',formData,{  observe: 'response' });
+  }
+  extractTextFromSRS(srsId:number):Observable<any>{
+    return this.http.post(this.apiurl+'project/extractText',{srsId:srsId},{  observe: 'response' });
+  }
+  getPolishContentFromAI(srsId:number):Observable<any>{
+    return this.http.post(this.apiurl+'project/getModelResponse',{srsId:srsId},{  observe: 'response' });
   }
 }
